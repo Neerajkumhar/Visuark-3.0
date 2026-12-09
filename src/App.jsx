@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { BRAND, NAV, SERVICES, TEAM, CLIENT_LOGOS, WORK, TESTIMONIALS } from "./data";
 import { Reveal } from "./Reveal";
+import TeamLanyard from "./components/TeamLanyard";
 
 gsap.registerPlugin(ScrollTrigger);
 const ICONS = { film: Film, scissors: Scissors, code: Code2, smartphone: Smartphone, palette: Palette, trending: TrendingUp };
@@ -313,62 +314,62 @@ function Services() {
 function About() {
   return (
     <section id="about" className="py-20 sm:py-28 relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        <div>
-          <Reveal><p className="section-label mb-4">About</p></Reveal>
-          <Reveal delay={1}><h2 className="section-title">A small team,<br /><em>serious about the work.</em></h2></Reveal>
-          <Reveal delay={2}>
-            <p className="mt-6 text-ink/65 text-base sm:text-lg leading-relaxed max-w-xl">
-              Visuark is a digital agency built around a simple idea: your brand should look as good as the work you do.
-              We bring design, development, video, and growth together so everything feels consistent.
-            </p>
-          </Reveal>
-          <Reveal delay={2}>
-            <p className="mt-4 text-ink/65 text-base sm:text-lg leading-relaxed max-w-xl">
-              From a reel to a full website, we keep the work clear, considered, and useful.
-            </p>
-          </Reveal>
-          <Reveal delay={3}>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {["Design-first", "Build + Film", "Growth-ready"].map((p) => (
-                <span key={p} className="glass px-4 py-2 rounded-full text-sm font-medium text-ink/75">{p}</span>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={3}>
-            <div className="mt-10 grid grid-cols-3 gap-4 max-w-md">
-              {[{n:"11+",l:"Brands"},{n:"6",l:"Services"},{n:"1",l:"Focused team"}].map((s)=>(
-                <div key={s.l} className="border-l border-brand/30 pl-4">
-                  <p className="font-display text-3xl text-ink">{s.n}</p>
-                  <p className="text-xs tracking-wide uppercase text-ink/45 mt-1">{s.l}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-        <div>
-          <Reveal><p className="text-sm font-semibold text-ink/45 mb-5 tracking-wide">The people behind Visuark</p></Reveal>
-          <div className="grid sm:grid-cols-2 gap-5">
-            {TEAM.map((m, i) => (
-              <Reveal key={m.name} delay={i + 1}>
-                <div className="glass rounded-3xl p-6 card-lift h-full relative overflow-hidden">
-                  <div className="absolute -top-10 -right-10 h-28 w-28 rounded-full bg-brand/10 blur-2xl" />
-                  <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-brand to-sea text-white flex items-center justify-center font-display text-2xl shadow-md">
-                    {m.initials}
-                  </div>
-                  <h3 className="mt-5 font-display text-xl text-ink">{m.name}</h3>
-                  <p className="text-sm font-medium text-brand mt-0.5">{m.role}</p>
-                  <p className="mt-3 text-sm text-ink/55 leading-relaxed">{m.note}</p>
-                </div>
-              </Reveal>
-            ))}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-16">
+          <div>
+            <Reveal><p className="section-label mb-4">About</p></Reveal>
+            <Reveal delay={1}><h2 className="section-title">A small team,<br /><em>serious about the work.</em></h2></Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-ink/65 text-base sm:text-lg leading-relaxed max-w-xl">
+                Visuark is a digital agency built around a simple idea: your brand should look as good as the work you do.
+                We bring design, development, video, and growth together so everything feels consistent.
+              </p>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-4 text-ink/65 text-base sm:text-lg leading-relaxed max-w-xl">
+                From a reel to a full website, we keep the work clear, considered, and useful.
+              </p>
+            </Reveal>
           </div>
-          <Reveal delay={3}>
-            <div className="mt-5 glass rounded-2xl p-5 flex items-start gap-4">
-              <div className="h-10 w-10 rounded-xl bg-mist/60 text-sea flex items-center justify-center shrink-0"><Globe size={18} /></div>
-              <p className="text-sm text-ink/60 leading-relaxed"><span className="font-semibold text-ink/80">A small, hands-on crew.</span> We also bring in trusted specialists for shoots, builds, and campaigns when a project needs it.</p>
-            </div>
-          </Reveal>
+          <div>
+            <Reveal delay={2}>
+              <div className="mt-2 flex flex-wrap gap-3">
+                {["Design-first", "Build + Film", "Growth-ready"].map((p) => (
+                  <span key={p} className="glass px-4 py-2 rounded-full text-sm font-medium text-ink/75">{p}</span>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal delay={3}>
+              <div className="mt-10 grid grid-cols-3 gap-4 max-w-md">
+                {[{n:"11+",l:"Brands"},{n:"6",l:"Services"},{n:"1",l:"Focused team"}].map((s)=>(
+                  <div key={s.l} className="border-l border-brand/30 pl-4">
+                    <p className="font-display text-3xl text-ink">{s.n}</p>
+                    <p className="text-xs tracking-wide uppercase text-ink/45 mt-1">{s.l}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal delay={3}>
+              <div className="mt-8 glass rounded-2xl p-5 flex items-start gap-4 max-w-xl">
+                <div className="h-10 w-10 rounded-xl bg-mist/60 text-sea flex items-center justify-center shrink-0"><Globe size={18} /></div>
+                <p className="text-sm text-ink/60 leading-relaxed"><span className="font-semibold text-ink/80">A small, hands-on crew.</span> We also bring in trusted specialists for shoots, builds, and campaigns when a project needs it.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        <Reveal>
+          <div className="text-center mb-4">
+            <p className="text-[12px] font-semibold tracking-[0.18em] uppercase text-ink/40">The people behind Visuark</p>
+          </div>
+        </Reveal>
+        <div className="relative rounded-[2rem] bg-[#0C2A3A] px-5 sm:px-10 py-10 sm:py-14 overflow-hidden grain">
+          <div className="grid-lines opacity-25" />
+          <div className="glow-orb w-[22rem] h-[22rem] bg-brand/20 -top-10 left-[10%]" />
+          <div className="glow-orb w-[16rem] h-[16rem] bg-sky/10 bottom-0 right-[10%]" />
+          <div className="relative">
+            <TeamLanyard />
+          </div>
         </div>
       </div>
     </section>
@@ -544,6 +545,8 @@ export default function App() {
     </div>
   );
 }
+
+
 
 
 
