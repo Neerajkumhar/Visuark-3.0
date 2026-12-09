@@ -1,16 +1,16 @@
 ﻿import { useEffect, useRef } from "react";
 
 const CARDS = [
-  { title: "Studio Kit",      x: 4,  y: 11, w: 17,  ar: "4/3", rx: 8,  ry: -24, rz: -4, depth: 1.5, g: ["#e9a36b", "#3b6fa0"], img: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=1000&q=80&auto=format&fit=crop" },
-  { title: "Tide Maker",      x: 37, y: 3,  w: 6.4, ar: "3/4", rx: -6, ry: 14,  rz: -3, depth: .7,  g: ["#2547d0", "#8e5bd8"], img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80&auto=format&fit=crop" },
-  { title: "Sequence Lab",    x: 58, y: 7,  w: 6.6, ar: "3/4", rx: 6,  ry: -14, rz: 6,  depth: .7,  g: ["#f3f3f3", "#cfd2d8"], img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80&auto=format&fit=crop" },
-  { title: "Live Insights",   x: 72, y: 13, w: 18,  ar: "4/3", rx: 6,  ry: 26,  rz: -5, depth: 1.5, g: ["#a9aeb4", "#6d7279"], img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1000&q=80&auto=format&fit=crop" },
-  { title: "Signal Board",    x: 12, y: 47, w: 7,   ar: "4/3", rx: -4, ry: -16, rz: 3,  depth: .8,  g: ["#d9534a", "#3e7fb3"], img: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&q=80&auto=format&fit=crop" },
-  { title: "Pattern Pack",    x: 80, y: 52, w: 8,   ar: "4/3", rx: 4,  ry: 18,  rz: -3, depth: .9,  g: ["#7a1620", "#1b1b1f"], img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80&auto=format&fit=crop" },
-  { title: "Texture Star",    x: 4,  y: 64, w: 14,  ar: "4/3", rx: -8, ry: -22, rz: -6, depth: 1.3, g: ["#2a4b7c", "#d8a48b"], img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1000&q=80&auto=format&fit=crop" },
-  { title: "Essentials",      x: 31, y: 73, w: 8,   ar: "3/4", rx: -6, ry: -12, rz: 7,  depth: 1.0, g: ["#f4f1ee", "#c9c3bd"], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop" },
-  { title: "Soft Sun",        x: 56, y: 75, w: 5.6, ar: "3/4", rx: 6,  ry: 14,  rz: -2, depth: .7,  g: ["#4f7fd8", "#f0a36a"], img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&q=80&auto=format&fit=crop" },
-  { title: "Iconic Study",    x: 72, y: 66, w: 12,  ar: "4/3", rx: -6, ry: 20,  rz: -8, depth: 1.3, g: ["#8fa39c", "#2b2625"], img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1000&q=80&auto=format&fit=crop" }
+  { title: "Studio Kit",    x: 6,  y: 9,  w: 11.5, ar: "4/5", rx: 10, ry: -20, rz: -5, depth: 1.25, g: ["#e9a36b", "#3b6fa0"], img: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900&q=80&auto=format&fit=crop" },
+  { title: "Tide Maker",    x: 27, y: 4,  w: 9,    ar: "4/5", rx: -5, ry: -9,  rz: 3,  depth: 0.85, g: ["#2547d0", "#8e5bd8"], img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80&auto=format&fit=crop" },
+  { title: "Sequence Lab",  x: 62, y: 4,  w: 9,    ar: "4/5", rx: 5,  ry: 9,   rz: -3, depth: 0.85, g: ["#f3f3f3", "#cfd2d8"], img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80&auto=format&fit=crop" },
+  { title: "Live Insights", x: 80, y: 11, w: 11.5, ar: "4/5", rx: 10, ry: 20,  rz: 5,  depth: 1.25, g: ["#a9aeb4", "#6d7279"], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80&auto=format&fit=crop" },
+  { title: "Signal Board",  x: 3,  y: 46, w: 9.5,  ar: "4/5", rx: -2, ry: -22, rz: 4,  depth: 1.0,  g: ["#d9534a", "#3e7fb3"], img: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&q=80&auto=format&fit=crop" },
+  { title: "Pattern Pack",  x: 85, y: 48, w: 9.5,  ar: "4/5", rx: 2,  ry: 22,  rz: -4, depth: 1.0,  g: ["#7a1620", "#1b1b1f"], img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80&auto=format&fit=crop" },
+  { title: "Texture Star",  x: 8,  y: 70, w: 11.5, ar: "4/5", rx: -10,ry: -18, rz: -5, depth: 1.25, g: ["#2a4b7c", "#d8a48b"], img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop" },
+  { title: "Essentials",    x: 30, y: 76, w: 9,    ar: "4/5", rx: -5, ry: -8,  rz: 4,  depth: 0.9,  g: ["#f4f1ee", "#c9c3bd"], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80&auto=format&fit=crop" },
+  { title: "Soft Sun",      x: 59, y: 76, w: 9,    ar: "4/5", rx: 5,  ry: 8,   rz: -4, depth: 0.9,  g: ["#4f7fd8", "#f0a36a"], img: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&q=80&auto=format&fit=crop" },
+  { title: "Iconic Study",  x: 78, y: 69, w: 11.5, ar: "4/5", rx: -10,ry: 18,  rz: 5,  depth: 1.25, g: ["#8fa39c", "#2b2625"], img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80&auto=format&fit=crop" }
 ];
 
 export default function PerspectiveCards() {
@@ -63,6 +63,7 @@ export default function PerspectiveCards() {
 
     /* ---------- Parallax + float ---------- */
     let tx = 0, ty = 0, mx = 0, my = 0, pointerActive = false, lbOpen = false;
+    let closingIndex = -1;
     let raf = 0;
 
     const onPointerMove = (e) => {
@@ -85,6 +86,7 @@ export default function PerspectiveCards() {
       my += (ty - my) * 0.06;
       if (!reduce) {
         els.forEach((el, i) => {
+          if (i === closingIndex) return; // freeze at current spot while closing
           const c = CARDS[i];
           const d = c.depth;
           const bob = Math.sin(t * 0.0009 + i * 1.7) * 6 * d;
@@ -98,6 +100,7 @@ export default function PerspectiveCards() {
         });
       } else {
         els.forEach((el, i) => {
+          if (i === closingIndex) return;
           const c = CARDS[i];
           el.style.transform = `rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg)`;
         });
@@ -110,9 +113,16 @@ export default function PerspectiveCards() {
     let cur = -1;
 
     function targetRect() {
-      const h = Math.min(window.innerHeight * 0.72, window.innerWidth * 0.84 * 4 / 3);
-      const w = h * 3 / 4;
-      return { left: (window.innerWidth - w) / 2, top: (window.innerHeight - h) / 2 - 18, width: w, height: h };
+      const arParts = CARDS[cur] ? CARDS[cur].ar.split("/") : ["4", "5"];
+      const arW = Number(arParts[0]) || 4;
+      const arH = Number(arParts[1]) || 5;
+      const ratio = arW / arH;
+      const maxH = window.innerHeight * 0.76;
+      const maxW = window.innerWidth * 0.86;
+      let h = Math.min(maxH, maxW / ratio);
+      let w = h * ratio;
+      if (w > maxW) { w = maxW; h = w / ratio; }
+      return { left: (window.innerWidth - w) / 2, top: (window.innerHeight - h) / 2 - 14, width: w, height: h };
     }
     function setRect(r, radius) {
       lbImg.style.left = r.left + "px";
@@ -133,6 +143,7 @@ export default function PerspectiveCards() {
 
     function openLB(i) {
       if (lbOpen) return;
+      closingIndex = -1;
       lbOpen = true; cur = i;
       lb.setAttribute("aria-hidden", "false");
       lbImg.style.backgroundImage = bg(CARDS[i]);
@@ -151,16 +162,19 @@ export default function PerspectiveCards() {
     function closeLB() {
       if (!lbOpen) return;
       lbOpen = false;
+      const done = cur;
+      closingIndex = done; // freeze the source card so target doesn't drift
       lb.classList.remove("open");
       lb.setAttribute("aria-hidden", "true");
-      setRect(cardRect(cur), 10);
-      const done = cur;
+      lbImg.classList.remove("no-anim");
+      setRect(cardRect(done), 10);
       setTimeout(() => {
         if (lbOpen) return;
         els[done].classList.remove("hidden");
         lbImg.classList.remove("show");
+        closingIndex = -1;
         els[done].focus({ preventScroll: true });
-      }, 560);
+      }, 620);
     }
 
     function go(dir) {
@@ -271,8 +285,8 @@ export default function PerspectiveCards() {
   .pc-stage {
     position: relative;
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    height: 112vh;
+    min-height: 760px;
     perspective: 1200px;
     perspective-origin: 50% 50%;
     overflow: hidden;
@@ -289,16 +303,16 @@ export default function PerspectiveCards() {
     z-index: 1;
   }
   .pc-hero h1 {
-    font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
     font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
   }
   .pc-hero p {
-    margin: 14px auto 0;
-    max-width: 30ch;
-    font-size: clamp(.72rem, .9vw, .85rem);
-    line-height: 1.5;
+    margin: 16px auto 0;
+    max-width: 34ch;
+    font-size: clamp(.75rem, .95vw, .9rem);
+    line-height: 1.6;
     color: var(--muted);
   }
 
@@ -343,11 +357,12 @@ export default function PerspectiveCards() {
   }
   .pc-card:hover .pc-pic { box-shadow: 0 30px 44px -18px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.1); }
   .pc-cap {
-    margin-top: 8px;
+    margin-top: 10px;
     text-align: center;
-    font-size: clamp(.55rem, .72vw, .72rem);
+    font-size: clamp(.6rem, .72vw, .74rem);
     color: var(--muted);
     transition: color .2s;
+    letter-spacing: 0.01em;
   }
   .pc-card:hover .pc-cap { color: var(--ink); }
 
@@ -415,9 +430,15 @@ export default function PerspectiveCards() {
   .pc-lb-prev { left: 20px; top: 50%; margin-top: -19px; }
   .pc-lb-next { right: 20px; top: 50%; margin-top: -19px; }
 
-  @media (max-width: 700px) {
-    .pc-card { width: calc(var(--w) * 1.9vw); }
-    .pc-hero h1 { font-size: 1.45rem; }
+  @media (max-width: 900px) {
+    .pc-stage { height: 100vh; min-height: 700px; }
+    .pc-card { width: calc(var(--w) * 1.45vw); }
+  }
+  @media (max-width: 640px) {
+    .pc-stage { height: 92vh; min-height: 620px; }
+    .pc-card { width: calc(var(--w) * 1.85vw); }
+    .pc-hero h1 { font-size: 1.7rem; }
+    .pc-hero p { max-width: 26ch; }
   }
   @media (prefers-reduced-motion: reduce) {
     .pc-card.in .pc-inner { animation-duration: .01s; animation-delay: 0s; }
