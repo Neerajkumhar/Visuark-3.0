@@ -100,8 +100,8 @@ function Hero({ reduceMotion }) {
             {BRAND.sub}
           </p>
           <div className="hero-cta mt-9 flex flex-wrap items-center gap-4">
-            <a href="#work" className="btn-primary">See our work <ArrowRight size={18} /></a>
-            <a href={BRAND.whatsapp} target="_blank" rel="noreferrer" className="btn-secondary">WhatsApp us <ArrowUpRight size={18} /></a>
+            <a href="#work" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-[#111] font-semibold text-[15px] hover:bg-white/90 transition shadow-[0_10px_30px_rgba(0,0,0,0.25)]">See our work <ArrowRight size={18} /></a>
+            <a href={BRAND.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-[15px] hover:bg-white/10 hover:border-white/45 transition backdrop-blur-sm">WhatsApp us <ArrowUpRight size={18} /></a>
           </div>
           <div className="hero-tags mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/45 font-medium">
             {["Web & App", "Video & Shoot", "Design", "SMM / GMB / SEO"].map((t) => (
@@ -515,6 +515,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero reduceMotion={reduceMotion} />
+        <PerspectiveCards />
         <MarqueeBand />
         <LogoStrip />
         <WorkSection />
@@ -534,15 +535,3 @@ export default function App() {
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-

@@ -126,8 +126,8 @@ body {
 .hero-dash { animation: dashMove 18s linear infinite; }
 
 @keyframes scrollPulse { 0%{ transform: scaleY(0); transform-origin: top;} 45%{ transform: scaleY(1); transform-origin: top;} 46%{ transform: scaleY(1); transform-origin: bottom;} 100%{ transform: scaleY(0); transform-origin: bottom;} }
-.scroll-line { width:1px; height:56px; background: rgba(180,219,238,.2); position:relative; overflow:hidden; }
-.scroll-line::after{ content:""; position:absolute; inset:0; background: linear-gradient(#B4DBEE,#379ED2); animation: scrollPulse 1.8s ease-in-out infinite; }
+.scroll-line { width:1px; height:56px; background: rgba(255,255,255,.2); position:relative; overflow:hidden; }
+.scroll-line::after{ content:""; position:absolute; inset:0; background: linear-gradient(#ffffff,#9a9a9a); animation: scrollPulse 1.8s ease-in-out infinite; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
