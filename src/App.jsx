@@ -517,6 +517,7 @@ export default function App() {
       <main>
         <Hero reduceMotion={reduceMotion} />
         <PerspectiveCards />
+        <CardScroller3D />
         <MarqueeBand />
         <LogoStrip />
         <WorkSection />
