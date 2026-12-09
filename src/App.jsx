@@ -12,6 +12,7 @@ import { BRAND, NAV, SERVICES, TEAM, CLIENT_LOGOS, WORK, TESTIMONIALS } from "./
 import { Reveal } from "./Reveal";
 import TeamLanyard from "./components/TeamLanyard";
 import PerspectiveCards from "./components/PerspectiveCards";
+import CardScroller3D from "./components/CardScroller3D";
 
 gsap.registerPlugin(ScrollTrigger);
 const ICONS = { film: Film, scissors: Scissors, code: Code2, smartphone: Smartphone, palette: Palette, trending: TrendingUp };
