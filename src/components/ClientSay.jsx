@@ -34,10 +34,10 @@ export default function ClientSay() {
     var W, H, cx, cy, R, k, sz, hx, hy;
     function layout() {
       W = st.clientWidth; H = st.clientHeight;
-      k = clamp(W / 980, .75, 1.45); sz = 77 * k;
+      k = clamp(W / 980, .72, 1.3); sz = 64 * k;
       st.style.setProperty("--k", k);
-      cx = W / 2; cy = H * .86;
-      R = W < 700 ? W * .42 : Math.min(W * .32, cy - sz * 1.1);
+      cx = W / 2; cy = H * .87;
+      R = W < 700 ? W * .36 : Math.min(W * .27, cy - sz * 1.0);
       var s = st.getBoundingClientRect(), h = hb.getBoundingClientRect();
       hx = h.left - s.left + h.width / 2; hy = h.top - s.top + h.height / 2;
     }
@@ -139,8 +139,8 @@ export default function ClientSay() {
   border-radius:calc(20px*var(--k));transition:none;will-change:transform,opacity;opacity:0}
 
 /* image badges */
-.cs-badge{position:absolute;left:0;top:0;width:calc(77px*var(--k));height:calc(77px*var(--k));will-change:transform,opacity}
-.cs-disc{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--ring);display:flex;align-items:center;justify-content:center;padding:10px}
+.cs-badge{position:absolute;left:0;top:0;width:calc(64px*var(--k));height:calc(64px*var(--k));will-change:transform,opacity}
+.cs-disc{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--ring);display:flex;align-items:center;justify-content:center;padding:8px}
 .cs-disc img{width:100%;height:100%;object-fit:contain;display:block}
 .cs-note{position:absolute;left:62%;bottom:88%;white-space:nowrap;background:var(--pill);color:var(--pill-ink);
   font-size:calc(13px*var(--k));padding:calc(8px*var(--k)) calc(14px*var(--k));border-radius:calc(14px*var(--k));opacity:0;pointer-events:none}
