@@ -255,22 +255,6 @@ function WorkSection() {
   );
 }
 
-function MarqueeBand() {
-  const items = ["Design", "Build", "Film", "Grow", "Web", "Apps", "Social", "Strategy"];
-  const row = [...items, ...items, ...items, ...items];
-  return (
-    <div className="py-5 bg-[#0C2A3A] border-y border-white/10 overflow-hidden">
-      <div className="marquee-track gap-8 items-center">
-        {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-8 text-sm sm:text-[15px] font-medium tracking-[0.14em] uppercase text-[#B4DBEE]/60">
-            <span>{t}</span><span className="h-1 w-1 rounded-full bg-brand" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function Services() {
   return (
     <section id="services" className="py-20 sm:py-28 bg-[#0f3447] text-white relative overflow-hidden grain">
@@ -520,7 +504,6 @@ export default function App() {
         <Hero reduceMotion={reduceMotion} />
         <PerspectiveCards />
         <CardScroller3D />
-        <MarqueeBand />
         <ClientSay />
         <WorkSection />
         <Services />
