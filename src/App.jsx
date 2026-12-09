@@ -66,157 +66,6 @@ function Navbar() {
   );
 }
 
-function Hero({ reduceMotion }) {
-  return (
-    <section id="home" className="hero-section relative min-h-[108vh] flex items-end overflow-hidden bg-[#0a0a0a]">
-      <div className="absolute inset-0">
-        <BackgroundCubesGrid
-          variant="perspective"
-          className="-z-0"
-          baseColor="#1a1a1a"
-          waveColor="#d6d6d6"
-          backgroundColor="#0a0a0a"
-          glow={0.9}
-          amplitude={0.65}
-          tilt={0.72}
-          idleRipples={!reduceMotion}
-          gridSize={40}
-          gap={0.1}
-        />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/55 to-[#0a0a0a]/15 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-[#0a0a0a]/35 pointer-events-none" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_35%_45%,rgba(10,10,10,0.15),rgba(10,10,10,0.78))]" />
-      <div className="grain absolute inset-0 pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full pt-36 pb-16 sm:pb-20">
-        <div className="max-w-3xl hero-copy">
-          <p className="hero-kicker inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.22em] uppercase text-white/60 mb-7">
-            <span className="inline-block h-px w-8 bg-white/50" />Digital Agency / India
-          </p>
-          <h1 className="hero-title font-display text-white">
-            <span className="block hero-line">We design, build,</span>
-            <span className="block hero-line text-white/65 italic">and film</span>
-            <span className="block hero-line">for brands.</span>
-          </h1>
-          <p className="hero-sub mt-7 text-base sm:text-lg text-white/68 max-w-xl leading-relaxed">
-            {BRAND.sub}
-          </p>
-          <div className="hero-cta mt-9 flex flex-wrap items-center gap-4">
-            <a href="#work" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-[#111] font-semibold text-[15px] hover:bg-white/90 transition shadow-[0_10px_30px_rgba(0,0,0,0.25)]">See our work <ArrowRight size={18} /></a>
-            <a href={BRAND.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-[15px] hover:bg-white/10 hover:border-white/45 transition backdrop-blur-sm">WhatsApp us <ArrowUpRight size={18} /></a>
-          </div>
-          <div className="hero-tags mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/45 font-medium">
-            {["Web & App", "Video & Shoot", "Design", "SMM / GMB / SEO"].map((t) => (
-              <span key={t} className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-white/45" />{t}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-14 sm:mt-16 flex items-end justify-between gap-6">
-          <div className="flex items-center gap-4 text-white/45">
-            <div className="scroll-line" />
-            <span className="text-[11px] tracking-[0.2em] uppercase">Scroll</span>
-          </div>
-          <div className="hidden sm:flex items-center gap-6 text-right">
-            <div>
-              <p className="font-display text-3xl text-white">11<span className="text-white/45">+</span></p>
-              <p className="text-[11px] tracking-[0.14em] uppercase text-white/40 mt-1">Brands worked with</p>
-            </div>
-            <div className="w-px h-10 bg-white/15" />
-            <div>
-              <p className="font-display text-3xl text-white">6</p>
-              <p className="text-[11px] tracking-[0.14em] uppercase text-white/40 mt-1">Services under one roof</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-function LogoStrip() {
-  const logos = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
-  return (
-    <section className="py-10 sm:py-14 border-y border-ink/[0.06] bg-white/50">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal><p className="text-center text-[12px] font-semibold tracking-[0.18em] uppercase text-ink/40 mb-8">Brands we&apos;ve worked with</p></Reveal>
-        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <div className="marquee-track gap-12 sm:gap-16 items-center">
-            {logos.map((l, i) => (
-              <div key={`${l.name}-${i}`} className="shrink-0 flex items-center justify-center h-12 sm:h-14 w-28 sm:w-36" aria-hidden={i >= CLIENT_LOGOS.length ? "true" : undefined}>
-                <img src={l.src} alt={i < CLIENT_LOGOS.length ? l.name : ""} className="max-h-10 sm:max-h-12 w-auto max-w-[120px] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition duration-300" loading="lazy" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SlideMedia({ slide }) {
-  if (slide.kind === "video") {
-    return <video className="absolute inset-0 h-full w-full object-cover" src={slide.src} poster={slide.poster} muted loop autoPlay playsInline preload="metadata" />;
-  }
-  if (slide.kind === "web") {
-    return (
-      <a href={slide.src} target="_blank" rel="noreferrer" className="absolute inset-0 block group/web">
-        <img src={slide.poster} alt={slide.label} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover/web:scale-[1.03]" loading="lazy" />
-        <div className="absolute inset-0 bg-ink/35 group-hover/web:bg-ink/45 transition" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-white gap-3">
-          <div className="h-14 w-14 rounded-full bg-white/15 backdrop-blur flex items-center justify-center border border-white/30"><Globe size={24} /></div>
-          <span className="font-semibold text-sm tracking-wide">View website</span>
-          <span className="text-xs text-white/70 flex items-center gap-1">Live project <ExternalLink size={12} /></span>
-        </div>
-      </a>
-    );
-  }
-  return <img src={slide.src} alt={slide.label} className="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-[1.02]" loading="lazy" />;
-}
-
-function CaseCard({ item, index }) {
-  const [idx, setIdx] = useState(0);
-  const total = item.slides.length;
-  const go = (d) => setIdx((i) => (i + d + total) % total);
-  const slide = item.slides[idx];
-  const ref = useRef(null);
-  const onMove = (e) => {
-    const el = ref.current; if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
-  };
-  const onLeave = () => { const el = ref.current; if (el) el.style.transform = ""; };
-  return (
-    <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className="glass rounded-[1.75rem] p-3 sm:p-4 h-full flex flex-col transition-transform duration-300 ease-out will-change-transform" style={{ transformStyle: "preserve-3d" }}>
-      <div className="relative aspect-[4/5] rounded-[1.25rem] overflow-hidden bg-mist/30">
-        <SlideMedia slide={slide} key={slide.src + idx} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
-        <div className="absolute top-3 left-3 flex gap-2">
-          <span className="glass-dark text-white text-[11px] font-semibold px-3 py-1.5 rounded-full">{item.industry}</span>
-        </div>
-        <div className="absolute top-3 right-3 glass text-ink text-[11px] font-semibold px-3 py-1.5 rounded-full">{idx + 1} / {total}</div>
-        {total > 1 && (
-          <>
-            <button onClick={() => go(-1)} aria-label="Previous slide" className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full glass flex items-center justify-center text-ink hover:bg-white transition"><ChevronLeft size={18} /></button>
-            <button onClick={() => go(1)} aria-label="Next slide" className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full glass flex items-center justify-center text-ink hover:bg-white transition"><ChevronRight size={18} /></button>
-          </>
-        )}
-        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5">
-          {item.slides.map((_, i) => (
-            <button key={i} onClick={() => setIdx(i)} aria-label={`Go to slide ${i + 1}`} className={`h-1.5 rounded-full transition-all ${i === idx ? "w-5 bg-white" : "w-1.5 bg-white/55 hover:bg-white/80"}`} />
-          ))}
-        </div>
-      </div>
-      <div className="pt-4 px-1 pb-1 flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-ink/70">{slide.label}</p>
-        <span className="text-[11px] text-ink/35 font-medium tabular-nums">0{index + 1}</span>
-      </div>
-    </div>
-  );
-}
-
 function WorkSection() {
   const filters = ["All", "Video", "Web", "Social", "Design"];
   const [active, setActive] = useState("All");
@@ -460,10 +309,8 @@ function Footer() {
 
 export default function App() {
   const root = useRef(null);
-  const [reduceMotion, setReduceMotion] = useState(() => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
-    if (reduceMotion) return;
     const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time) => lenis.raf(time * 1000);
@@ -490,18 +337,13 @@ export default function App() {
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
-  }, [reduceMotion]);
-
-  useEffect(() => {
-    if (!reduceMotion) return;
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("show"));
-  }, [reduceMotion]);
+  }, []);
 
   return (
     <div ref={root} className="min-h-screen bg-[#F3F8FB] text-ink font-sans">
       <Navbar />
       <main>
-        <Hero reduceMotion={reduceMotion} />
+        <Hero />
         <PerspectiveCards />
         <CardScroller3D />
         <ClientSay />
@@ -512,13 +354,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <button
-        onClick={() => setReduceMotion((v) => !v)}
-        className="fixed bottom-5 right-5 z-50 glass rounded-full px-4 py-2 text-[11px] font-semibold text-ink/70 hover:text-ink shadow-lg"
-        aria-pressed={reduceMotion}
-      >
-        {reduceMotion ? "Motion: off" : "Reduce motion"}
-      </button>
     </div>
   );
 }
