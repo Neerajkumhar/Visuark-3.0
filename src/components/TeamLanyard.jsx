@@ -1,155 +1,387 @@
-﻿import { motion, useMotionValue, useSpring, useTransform, animate } from "motion/react";
-import { useRef } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 
 const PEOPLE = [
-  { name: "Neeraj", fullName: "Neeraj Kumhar", role: "Founder", handle: "@visuark.io", id: "001", note: "Creative direction & vision" },
-  { name: "Sunil", fullName: "Sunil Sharma", role: "CEO", handle: "@visuark.io", id: "002", note: "Operations & growth" },
+  {
+    name: "Neeraj Kumhar",
+    role: "Founder",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80&auto=format&fit=crop&face",
+    id: "001",
+  },
+  {
+    name: "Sunil Sharma",
+    role: "CEO",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop&face",
+    id: "002",
+  },
 ];
 
-function Badge({ person, index }) {
+function IdCard({ person, index, active, onActivate }) {
+  const [attached, setAttached] = useState(true);
+  const [dropping, setDropping] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0, r: 0 });
   const wrapRef = useRef(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rot = useTransform(x, [-140, 140], [-10, 10]);
-  const rotX = useTransform(y, [-120, 120], [10, -10]);
-  const glareX = useTransform(x, [-140, 140], [20, 80]);
-  const glareY = useTransform(y, [-120, 120], [20, 80]);
 
-  const strapH = 150;
-  const cardW = 268;
-  const cardH = 390;
+  const handleCardClick = (e) => {
+    e.stopPropagation();
+    if (!attached) return;
+    setDropping(true);
+    // detach after the drop animation kicks off
+    setTimeout(() => {
+      setAttached(false);
+      setDropping(false);
+    }, 220);
+  };
+
+  const handleAttach = (e) => {
+    e.stopPropagation();
+    setAttached(true);
+  };
+
+  const handleMove = (e) => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    setTilt({ x: -py * 6, y: px * 8, r: px * 4 });
+  };
+  const handleLeave = () => setTilt({ x: 0, y: 0, r: 0 });
+
+  const swayDelay = index * 0.35;
+  const baseRot = index === 0 ? -2.5 : 2.5;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -80 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 1, delay: index * 0.18, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-center select-none"
-      style={{ minHeight: strapH + cardH + 60 }}
+    <div
+      className="lanyard-col"
+      onMouseEnter={onActivate}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
     >
-      {/* strap */}
-      <div className="relative flex flex-col items-center" style={{ width: 34 }}>
-        <div className="w-[30px] rounded-t-[2px] overflow-hidden relative" style={{ height: strapH, background: "linear-gradient(180deg,#1a6a90 0%,#23729A 100%)" }}>
-          <div className="absolute inset-0 opacity-25" style={{backgroundImage:"repeating-linear-gradient(180deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 2px, transparent 2px, transparent 8px)"}} />
-          <div className="absolute inset-y-0 left-[4px] w-[2px] bg-black/15" />
-          <div className="absolute inset-y-0 right-[4px] w-[2px] bg-black/15" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-[9px] font-bold tracking-[0.35em] text-[#D9F0FA]/80" style={{writingMode:"vertical-rl", transform:"rotate(180deg)"}}>VISUARK</span>
-          </div>
-        </div>
-        {/* metal clip */}
-        <div className="w-[34px] h-[18px] bg-[#2a2a2d] rounded-b-[4px] rounded-t-[2px] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]" />
-        <div className="w-[10px] h-[18px] bg-gradient-to-b from-[#8a8a8e] to-[#4a4a4e] rounded-[2px] border-x border-white/10" />
-        {/* ring */}
-        <div className="relative -mt-[2px]">
-          <svg width="34" height="28" viewBox="0 0 34 28" fill="none" aria-hidden="true">
-            <path d="M17 2 C24 2 29 7 29 14 C29 21 24 26 17 26 C10 26 5 21 5 14 C5 7 10 2 17 2" stroke="#9a9a9e" strokeWidth="3.2" strokeLinecap="round"/>
-            <path d="M17 2 C24 2 29 7 29 14 C29 21 24 26 17 26 C10 26 5 21 5 14 C5 7 10 2 17 2" stroke="#d0d0d4" strokeWidth="1.2" strokeLinecap="round" strokeDasharray="2 6" opacity="0.5"/>
-          </svg>
-        </div>
-      </div>
-
-      {/* draggable card */}
-      <motion.div
+      <div
         ref={wrapRef}
-        drag
-        dragConstraints={{ left: -90, right: 90, top: -40, bottom: 60 }}
-        dragElastic={0.12}
-        dragTransition={{ bounceStiffness: 260, bounceDamping: 18 }}
-        style={{ x, y, rotate: rot, rotateX: rotX, transformPerspective: 900, width: cardW, cursor: "grab" }}
-        whileDrag={{ cursor: "grabbing", scale: 1.01 }}
-        className="relative touch-none"
+        className={`lanyard-wrap ${active ? "is-active" : ""}`}
+        style={{
+          transform: `rotate(${baseRot + tilt.r}deg)`,
+          transition: "transform 0.35s ease-out",
+          transformOrigin: "50% 0%",
+          animation: `lanyard-sway ${4.8 + index * 0.4}s ease-in-out ${swayDelay}s infinite`,
+        }}
       >
-        {/* hole */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-[14px] w-[14px] h-[14px] rounded-full bg-[#081c27] shadow-[inset_0_2px_4px_rgba(0,0,0,0.8),0_0_0_2px_rgba(255,255,255,0.06)] z-20" />
-
-        <div className="relative rounded-[18px] overflow-hidden border border-white/10" style={{ height: cardH, background: "#0E1F2A", boxShadow: "0 30px 70px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.05) inset" }}>
-          {/* art bg */}
-          <div className="absolute inset-0">
-            <div className="absolute inset-0" style={{background:"radial-gradient(ellipse 80% 50% at 75% 80%, rgba(55,158,210,0.75) 0%, transparent 70%), radial-gradient(ellipse 60% 45% at 15% 95%, rgba(118,189,224,0.35) 0%, transparent 70%), linear-gradient(180deg, #0d2230 0%, #102a38 55%, #0c1e2a 100%)"}} />
-            <div className="absolute inset-0 opacity-[0.07]" style={{backgroundImage:"linear-gradient(rgba(180,219,238,1) 1px, transparent 1px), linear-gradient(90deg, rgba(180,219,238,1) 1px, transparent 1px)", backgroundSize:"26px 26px"}} />
-          </div>
-
-          {/* gloss */}
-          <motion.div className="pointer-events-none absolute inset-0 z-20 mix-blend-soft-light" style={{background: useTransform([glareX, glareY], ([gx, gy]) => `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.0) 55%)`)}} />
-          <div className="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(135deg,rgba(255,255,255,0.10)_0%,transparent_35%,transparent_65%,rgba(255,255,255,0.04)_100%)]" />
-
-          {/* content */}
-          <div className="relative z-10 h-full flex flex-col px-5 pt-10 pb-5 text-[#F2F8FB]">
-            {/* header */}
-            <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-[3px] bg-[#76BDE0]" />
-                <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#EAF6FB]">Visuark</span>
-              </div>
-              <span className="text-[10px] tracking-[0.2em] text-white/45 font-mono">2026</span>
-            </div>
-
-            {/* photo area */}
-            <div className="relative rounded-[12px] overflow-hidden border border-white/10 bg-[#132b3a] aspect-[4/4.6] mb-5">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="h-24 w-24 rounded-full bg-gradient-to-br from-[#76BDE0]/80 to-[#23729A]/80 flex items-center justify-center font-display text-5xl text-white border border-white/15 shadow-[0_10px_30px_rgba(55,158,210,0.25)]">
-                  {person.name.charAt(0)}
-                </div>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E1F2A] via-transparent to-transparent opacity-70" />
-              <div className="absolute bottom-3 left-3 flex items-center gap-2 bg-[#0c1e2a]/70 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#4fd18a] shadow-[0_0_0_3px_rgba(79,209,138,0.18)]" />
-                <span className="text-[9px] tracking-[0.12em] uppercase text-white/80">Visuark team</span>
-              </div>
-            </div>
-
-            {/* name / role */}
-            <div className="mt-auto">
-              <p className="font-display text-[44px] leading-[0.95] tracking-[-0.03em] text-white">{person.name}</p>
-              <div className="mt-3 flex items-center gap-3">
-                <span className="h-px w-5 bg-[#76BDE0]" />
-                <span className="text-[10px] font-semibold tracking-[0.28em] uppercase text-[#76BDE0]">{person.role}</span>
-              </div>
-
-              {/* tear line */}
-              <div className="mt-5 relative">
-                <div className="border-t border-dashed border-white/20" />
-                <span className="absolute -left-7 -top-[7px] w-[14px] h-[14px] rounded-full bg-[#0C2A3A]" />
-                <span className="absolute -right-7 -top-[7px] w-[14px] h-[14px] rounded-full bg-[#0C2A3A]" />
-              </div>
-
-              {/* stub */}
-              <div className="mt-4 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[8px] tracking-[0.2em] uppercase text-white/40 mb-1">Handle</p>
-                  <p className="text-[11px] tracking-[0.08em] text-white/85 font-medium">{person.handle}</p>
-                </div>
-                <div>
-                  <p className="text-[8px] tracking-[0.2em] uppercase text-white/40 mb-1">Pass no.</p>
-                  <p className="text-[11px] tracking-[0.08em] text-white/85 font-mono">{person.id}</p>
-                </div>
-                <div className="flex items-end gap-[2px] h-7 opacity-70 ml-auto" aria-hidden="true">
-                  {[2,1,3,1,2,4,1,2,1,3,2,1,4,1,2,3,1,2].map((w,i) => (
-                    <span key={i} style={{width:w, height: `${35 + ((i*19)%55)}%`}} className="bg-[#EAF6FB] rounded-[1px]" />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* edge highlight */}
-          <div className="pointer-events-none absolute inset-0 rounded-[18px] ring-1 ring-inset ring-white/10" />
+        {/* strap */}
+        <div className="lanyard-strap" aria-hidden="true">
+          <span className="lanyard-strap-text">VISUARK</span>
         </div>
-        
-      </motion.div>
-    </motion.div>
-  );
-}
 
-export default function TeamLanyard() {
-  return (
-    <div className="grid sm:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 items-start justify-items-center max-w-4xl mx-auto">
-      {PEOPLE.map((p, i) => (
-        <Badge key={p.id} person={p} index={i} />
-      ))}
+        {/* clip */}
+        <button
+          type="button"
+          className="lanyard-clip"
+          onClick={handleAttach}
+          aria-label={attached ? "ID clip" : "Reattach ID card"}
+          title={attached ? "" : "Click to reattach"}
+        >
+          <span className="lanyard-clip-inner" />
+        </button>
+
+        {/* connector / hook */}
+        <div className={`lanyard-hook ${attached ? "hook-on" : "hook-off"}`} aria-hidden="true">
+          <span className="lanyard-hook-ring" />
+        </div>
+
+        {/* card */}
+        <div
+          className={`idcard ${attached ? "idcard-attached" : "idcard-detached"} ${dropping ? "idcard-dropping" : ""}`}
+          onClick={handleCardClick}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCardClick(e); } }}
+          aria-label={`${person.name} ID card. ${attached ? "Click to detach" : "Detached"}`}
+          style={{
+            transform: attached
+              ? `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
+              : undefined,
+          }}
+        >
+          <div className="idcard-slot" aria-hidden="true" />
+          <div className="idcard-photo">
+            <img src={person.image} alt={person.name} loading="lazy" />
+          </div>
+          <div className="idcard-body">
+            <p className="idcard-name">{person.name}</p>
+            <p className="idcard-role">{person.role}</p>
+            <div className="idcard-meta">
+              <span className="idcard-company">Visuark</span>
+              <span className="idcard-no">ID {person.id}</span>
+            </div>
+          </div>
+        </div>
+
+        {!attached && (
+          <p className="lanyard-hint">Click clip to reattach</p>
+        )}
+      </div>
     </div>
   );
 }
 
+export default function TeamLanyard() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <div className="team-lanyard">
+      <div className="team-lanyard-grid">
+        {PEOPLE.map((p, i) => (
+          <IdCard
+            key={p.id}
+            person={p}
+            index={i}
+            active={active === i}
+            onActivate={() => setActive(i)}
+          />
+        ))}
+      </div>
+      <p className="team-lanyard-note">Click a card to detach it from the strip.</p>
+
+      <style>{`
+        .team-lanyard {
+          width: 100%;
+          padding: 10px 0 0;
+        }
+        .team-lanyard-grid {
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+          gap: clamp(28px, 6vw, 90px);
+          flex-wrap: wrap;
+          min-height: 560px;
+        }
+        .lanyard-col {
+          width: 270px;
+          display: flex;
+          justify-content: center;
+        }
+        .lanyard-wrap {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 270px;
+          position: relative;
+          will-change: transform;
+        }
+        @keyframes lanyard-sway {
+          0%, 100% { rotate: 0deg; }
+          20% { rotate: 1.2deg; }
+          50% { rotate: -0.8deg; }
+          75% { rotate: 1deg; }
+        }
+        .lanyard-strap {
+          width: 28px;
+          height: 150px;
+          background: linear-gradient(180deg, #cfd3d8 0%, #e7e9ec 35%, #c2c7cd 100%);
+          border-radius: 3px 3px 0 0;
+          position: relative;
+          box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+        .lanyard-strap::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: repeating-linear-gradient(
+            180deg,
+            rgba(0,0,0,0.035) 0px,
+            rgba(0,0,0,0.035) 2px,
+            transparent 2px,
+            transparent 10px
+          );
+        }
+        .lanyard-strap-text {
+          position: relative;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.32em;
+          color: #415463;
+          writing-mode: vertical-rl;
+          transform: rotate(180deg);
+          user-select: none;
+        }
+        .lanyard-clip {
+          width: 40px;
+          height: 26px;
+          background: linear-gradient(180deg, #d9dce1, #9ea5ae);
+          border: none;
+          border-radius: 5px 5px 7px 7px;
+          margin-top: -2px;
+          position: relative;
+          z-index: 3;
+          cursor: pointer;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.7);
+          padding: 0;
+        }
+        .lanyard-clip-inner {
+          display: block;
+          width: 16px;
+          height: 6px;
+          background: #7f8791;
+          border-radius: 2px;
+          margin: 10px auto 0;
+          box-shadow: inset 0 1px 2px rgba(0,0,0,0.35);
+        }
+        .lanyard-hook {
+          height: 22px;
+          width: 2px;
+          background: #9aa3ad;
+          position: relative;
+          margin-top: -1px;
+          z-index: 2;
+          transition: all 0.35s ease;
+          transform-origin: top center;
+        }
+        .lanyard-hook-ring {
+          position: absolute;
+          bottom: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 16px;
+          height: 16px;
+          border: 2px solid #a6aeb7;
+          border-radius: 50%;
+          background: transparent;
+          box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .hook-off {
+          opacity: 0.6;
+          transform: scaleY(0.7);
+        }
+        .hook-off .lanyard-hook-ring {
+          border-color: #8a939d;
+        }
+
+        .idcard {
+          width: 250px;
+          background: #f7f7f5;
+          border-radius: 16px;
+          margin-top: 10px;
+          padding: 16px 16px 18px;
+          box-shadow: 0 18px 35px rgba(0,0,0,0.28), 0 2px 4px rgba(0,0,0,0.12);
+          cursor: pointer;
+          position: relative;
+          transform-origin: 50% -30px;
+          transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, opacity 0.25s ease;
+          border: 1px solid rgba(0,0,0,0.08);
+        }
+        .idcard:hover {
+          box-shadow: 0 26px 45px rgba(0,0,0,0.32), 0 3px 6px rgba(0,0,0,0.14);
+        }
+        .idcard-attached {
+          animation: card-hang 4.8s ease-in-out infinite;
+        }
+        @keyframes card-hang {
+          0%, 100% { transform: perspective(900px) rotateZ(0deg) rotateY(0deg); }
+          20% { transform: perspective(900px) rotateZ(-0.8deg) rotateY(-1.5deg); }
+          50% { transform: perspective(900px) rotateZ(0.7deg) rotateY(1.2deg); }
+          75% { transform: perspective(900px) rotateZ(-0.4deg) rotateY(-0.8deg); }
+        }
+        .idcard-dropping {
+          transform: translateY(28px) rotate(8deg) scale(0.98) !important;
+          opacity: 0.7;
+          transition: transform 0.22s ease-in, opacity 0.22s ease-in;
+        }
+        .idcard-detached {
+          transform: translateY(140px) rotate(-10deg) scale(0.96) !important;
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.45s cubic-bezier(0.4, 0.8, 0.5, 1), opacity 0.35s ease;
+        }
+
+        .idcard-slot {
+          width: 52px;
+          height: 8px;
+          background: #dfe3e7;
+          border-radius: 6px;
+          margin: 0 auto 14px;
+          box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+        }
+        .idcard-photo {
+          width: 100%;
+          aspect-ratio: 4 / 4.6;
+          overflow: hidden;
+          border-radius: 6px;
+          background: #d9dde1;
+        }
+        .idcard-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center 20%;
+          display: block;
+          filter: saturate(0.75) contrast(1.02) brightness(0.98);
+        }
+        .idcard-body {
+          padding-top: 16px;
+          color: #18222b;
+        }
+        .idcard-name {
+          font-size: 22px;
+          line-height: 1.15;
+          font-weight: 600;
+          letter-spacing: -0.01em;
+          color: #18222b;
+          margin: 0;
+          font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+        }
+        .idcard-role {
+          margin: 7px 0 0;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #5a6a76;
+        }
+        .idcard-meta {
+          margin-top: 18px;
+          padding-top: 12px;
+          border-top: 1px solid rgba(0,0,0,0.1);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          font-size: 11px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #6b7781;
+          font-weight: 600;
+        }
+        .idcard-company {
+          color: #23729A;
+        }
+        .lanyard-hint {
+          margin-top: 14px;
+          font-size: 11px;
+          color: rgba(207, 230, 242, 0.55);
+          letter-spacing: 0.04em;
+          text-align: center;
+        }
+        .team-lanyard-note {
+          margin-top: 10px;
+          text-align: center;
+          font-size: 12px;
+          color: rgba(207, 230, 242, 0.45);
+          letter-spacing: 0.02em;
+        }
+        @media (max-width: 640px) {
+          .team-lanyard-grid { min-height: 0; gap: 20px; }
+          .lanyard-col, .lanyard-wrap { width: 240px; }
+          .idcard { width: 230px; }
+          .lanyard-strap { height: 120px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .lanyard-wrap, .idcard, .idcard-attached { animation: none !important; transition: none !important; }
+        }
+      `}</style>
+    </div>
+  );
+}
