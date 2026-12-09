@@ -1,16 +1,13 @@
 ﻿import { useEffect, useRef } from "react";
 
 const CARDS = [
-  { title: "Studio Kit",    x: 6,  y: 9,  w: 11.5, ar: "4/5", rx: 10, ry: -20, rz: -5, depth: 1.25, g: ["#e9a36b", "#3b6fa0"], img: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900&q=80&auto=format&fit=crop" },
-  { title: "Tide Maker",    x: 27, y: 4,  w: 9,    ar: "4/5", rx: -5, ry: -9,  rz: 3,  depth: 0.85, g: ["#2547d0", "#8e5bd8"], img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80&auto=format&fit=crop" },
-  { title: "Sequence Lab",  x: 62, y: 4,  w: 9,    ar: "4/5", rx: 5,  ry: 9,   rz: -3, depth: 0.85, g: ["#f3f3f3", "#cfd2d8"], img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80&auto=format&fit=crop" },
-  { title: "Live Insights", x: 80, y: 11, w: 11.5, ar: "4/5", rx: 10, ry: 20,  rz: 5,  depth: 1.25, g: ["#a9aeb4", "#6d7279"], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80&auto=format&fit=crop" },
-  { title: "Signal Board",  x: 3,  y: 46, w: 9.5,  ar: "4/5", rx: -2, ry: -22, rz: 4,  depth: 1.0,  g: ["#d9534a", "#3e7fb3"], img: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&q=80&auto=format&fit=crop" },
-  { title: "Pattern Pack",  x: 85, y: 48, w: 9.5,  ar: "4/5", rx: 2,  ry: 22,  rz: -4, depth: 1.0,  g: ["#7a1620", "#1b1b1f"], img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80&auto=format&fit=crop" },
-  { title: "Texture Star",  x: 8,  y: 70, w: 11.5, ar: "4/5", rx: -10,ry: -18, rz: -5, depth: 1.25, g: ["#2a4b7c", "#d8a48b"], img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop" },
-  { title: "Essentials",    x: 30, y: 76, w: 9,    ar: "4/5", rx: -5, ry: -8,  rz: 4,  depth: 0.9,  g: ["#f4f1ee", "#c9c3bd"], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80&auto=format&fit=crop" },
-  { title: "Soft Sun",      x: 59, y: 76, w: 9,    ar: "4/5", rx: 5,  ry: 8,   rz: -4, depth: 0.9,  g: ["#4f7fd8", "#f0a36a"], img: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&q=80&auto=format&fit=crop" },
-  { title: "Iconic Study",  x: 78, y: 69, w: 11.5, ar: "4/5", rx: -10,ry: 18,  rz: 5,  depth: 1.25, g: ["#8fa39c", "#2b2625"], img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80&auto=format&fit=crop" }
+  { title: "Studio Kit",    x: 6,  y: 11, w: 12,   ar: "4/5", rx: 10, ry: -20, rz: -5, depth: 1.25, g: ["#e9a36b", "#3b6fa0"], img: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900&q=80&auto=format&fit=crop" },
+  { title: "Tide Maker",    x: 30, y: 4,  w: 9.5,  ar: "4/5", rx: -4, ry: -8,  rz: 3,  depth: 0.85, g: ["#2547d0", "#8e5bd8"], img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80&auto=format&fit=crop" },
+  { title: "Sequence Lab",  x: 59, y: 4,  w: 9.5,  ar: "4/5", rx: 4,  ry: 8,   rz: -3, depth: 0.85, g: ["#f3f3f3", "#cfd2d8"], img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80&auto=format&fit=crop" },
+  { title: "Live Insights", x: 80, y: 11, w: 12,   ar: "4/5", rx: 10, ry: 20,  rz: 5,  depth: 1.25, g: ["#a9aeb4", "#6d7279"], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80&auto=format&fit=crop" },
+  { title: "Texture Star",  x: 10, y: 67, w: 12,   ar: "4/5", rx: -10,ry: -18, rz: -5, depth: 1.25, g: ["#2a4b7c", "#d8a48b"], img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop" },
+  { title: "Essentials",    x: 44, y: 73, w: 9.5,  ar: "4/5", rx: -3, ry: 0,   rz: 2,  depth: 0.9,  g: ["#f4f1ee", "#c9c3bd"], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80&auto=format&fit=crop" },
+  { title: "Iconic Study",  x: 76, y: 67, w: 12,   ar: "4/5", rx: -10,ry: 18,  rz: 5,  depth: 1.25, g: ["#8fa39c", "#2b2625"], img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80&auto=format&fit=crop" }
 ];
 
 export default function PerspectiveCards() {
