@@ -357,20 +357,9 @@ function About() {
             </Reveal>
           </div>
         </div>
-
-        <Reveal>
-          <div className="text-center mb-4">
-            <p className="text-[12px] font-semibold tracking-[0.18em] uppercase text-ink/40">The people behind Visuark</p>
-          </div>
-        </Reveal>
-        <div className="relative rounded-[2rem] bg-[#0C2A3A] px-5 sm:px-10 py-10 sm:py-14 overflow-hidden grain">
-          <div className="grid-lines opacity-25" />
-          <div className="glow-orb w-[22rem] h-[22rem] bg-brand/20 -top-10 left-[10%]" />
-          <div className="glow-orb w-[16rem] h-[16rem] bg-sky/10 bottom-0 right-[10%]" />
-          <div className="relative">
-            <TeamLanyard />
-          </div>
-        </div>
+      </div>
+      <div className="relative w-full overflow-hidden">
+        <TeamLanyard />
       </div>
     </section>
   );

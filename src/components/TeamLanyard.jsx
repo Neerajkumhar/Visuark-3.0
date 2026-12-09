@@ -1,386 +1,456 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef } from "react";
 
-const PEOPLE = [
+const TEAM = [
   {
     name: "Neeraj Kumhar",
     role: "Founder",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80&auto=format&fit=crop&face",
-    id: "001",
+    img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80&auto=format&fit=crop&face",
+    bio: "Leads Visuark's vision and creative direction.",
+    email: "contact@visuark.com",
+    link: "https://www.instagram.com/visuark.io",
   },
   {
     name: "Sunil Sharma",
     role: "CEO",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop&face",
-    id: "002",
+    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop&face",
+    bio: "Drives operations, growth, and client partnerships.",
+    email: "contact@visuark.com",
+    link: "https://www.instagram.com/visuark.io",
   },
 ];
 
-function IdCard({ person, index, active, onActivate }) {
-  const [attached, setAttached] = useState(true);
-  const [dropping, setDropping] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0, r: 0 });
-  const wrapRef = useRef(null);
+const FLIP_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15.5-6.2L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.2L21 16"/><path d="M21 21v-5h-5"/></svg>';
 
-  const handleCardClick = (e) => {
-    e.stopPropagation();
-    if (!attached) return;
-    setDropping(true);
-    // detach after the drop animation kicks off
-    setTimeout(() => {
-      setAttached(false);
-      setDropping(false);
-    }, 220);
-  };
-
-  const handleAttach = (e) => {
-    e.stopPropagation();
-    setAttached(true);
-  };
-
-  const handleMove = (e) => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    setTilt({ x: -py * 6, y: px * 8, r: px * 4 });
-  };
-  const handleLeave = () => setTilt({ x: 0, y: 0, r: 0 });
-
-  const swayDelay = index * 0.35;
-  const baseRot = index === 0 ? -2.5 : 2.5;
-
-  return (
-    <div
-      className="lanyard-col"
-      onMouseEnter={onActivate}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-    >
-      <div
-        ref={wrapRef}
-        className={`lanyard-wrap ${active ? "is-active" : ""}`}
-        style={{
-          transform: `rotate(${baseRot + tilt.r}deg)`,
-          transition: "transform 0.35s ease-out",
-          transformOrigin: "50% 0%",
-          animation: `lanyard-sway ${4.8 + index * 0.4}s ease-in-out ${swayDelay}s infinite`,
-        }}
-      >
-        {/* strap */}
-        <div className="lanyard-strap" aria-hidden="true">
-          <span className="lanyard-strap-text">VISUARK</span>
-        </div>
-
-        {/* clip */}
-        <button
-          type="button"
-          className="lanyard-clip"
-          onClick={handleAttach}
-          aria-label={attached ? "ID clip" : "Reattach ID card"}
-          title={attached ? "" : "Click to reattach"}
-        >
-          <span className="lanyard-clip-inner" />
-        </button>
-
-        {/* connector / hook */}
-        <div className={`lanyard-hook ${attached ? "hook-on" : "hook-off"}`} aria-hidden="true">
-          <span className="lanyard-hook-ring" />
-        </div>
-
-        {/* card */}
-        <div
-          className={`idcard ${attached ? "idcard-attached" : "idcard-detached"} ${dropping ? "idcard-dropping" : ""}`}
-          onClick={handleCardClick}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCardClick(e); } }}
-          aria-label={`${person.name} ID card. ${attached ? "Click to detach" : "Detached"}`}
-          style={{
-            transform: attached
-              ? `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
-              : undefined,
-          }}
-        >
-          <div className="idcard-slot" aria-hidden="true" />
-          <div className="idcard-photo">
-            <img src={person.image} alt={person.name} loading="lazy" />
-          </div>
-          <div className="idcard-body">
-            <p className="idcard-name">{person.name}</p>
-            <p className="idcard-role">{person.role}</p>
-            <div className="idcard-meta">
-              <span className="idcard-company">Visuark</span>
-              <span className="idcard-no">ID {person.id}</span>
-            </div>
-          </div>
-        </div>
-
-        {!attached && (
-          <p className="lanyard-hint">Click clip to reattach</p>
-        )}
-      </div>
-    </div>
-  );
-}
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 export default function TeamLanyard() {
-  const [active, setActive] = useState(0);
+  const rootRef = useRef(null);
+  const stageRef = useRef(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const stage = stageRef.current;
+    if (!root || !stage) return;
+
+    stage.innerHTML = "";
+    const cards = TEAM.map((p, i) => {
+      const el = document.createElement("div");
+      el.className = "idc-card";
+      el.tabIndex = 0;
+      el.setAttribute("role", "group");
+      el.setAttribute("aria-label", p.name + ", " + p.role);
+      el.innerHTML = `
+      <div class="idc-strap"></div><div class="idc-clip"></div><div class="idc-slot"></div>
+      <div class="idc-flipper">
+        <div class="idc-face idc-front">
+          <div class="idc-photo" style="background-image:url('${esc(p.img)}')"></div>
+          <div class="idc-shade"></div>
+          <span class="idc-id-pill">ID ${String(i + 1).padStart(4, "0")}</span>
+          <span class="idc-tag">TEAM</span>
+          <div class="idc-info">
+            <div class="idc-name">${esc(p.name)}</div>
+            <div class="idc-role">${esc(p.role)}</div>
+          </div>
+          <button class="idc-flip-btn" aria-label="Flip card" type="button">${FLIP_ICON}</button>
+        </div>
+        <div class="idc-face idc-back">
+          <span class="idc-id-pill">ID ${String(i + 1).padStart(4, "0")}</span>
+          <div class="idc-b-name">${esc(p.name)}</div>
+          <div class="idc-b-role">${esc(p.role)}</div>
+          <p class="idc-bio">${esc(p.bio)}</p>
+          <div class="idc-links">
+            <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>
+            <a href="${esc(p.link)}" target="_blank" rel="noreferrer">View profile</a>
+          </div>
+          <button class="idc-flip-btn" aria-label="Flip card back" type="button">${FLIP_ICON}</button>
+        </div>
+      </div>`;
+
+      // Fall back to initials if the photo can't load
+      const photo = el.querySelector(".idc-photo");
+      const probe = new Image();
+      probe.onerror = () => {
+        photo.classList.add("idc-fallback");
+        photo.style.backgroundImage = "none";
+        photo.textContent = p.name
+          .split(" ")
+          .map((w) => w[0])
+          .slice(0, 2)
+          .join("");
+      };
+      probe.src = p.img;
+
+      el.addEventListener("mouseenter", () => setActive(i));
+      el.addEventListener("focus", () => setActive(i));
+      el.addEventListener("click", (e) => {
+        if (e.target.closest(".idc-flip-btn")) {
+          el.classList.toggle("flipped");
+          return;
+        }
+        setActive(i);
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          el.classList.toggle("flipped");
+        }
+      });
+      stage.appendChild(el);
+      return el;
+    });
+
+    let active = Math.floor(cards.length / 2); // start with the middle card forward
+    let spread = 150;
+
+    function layout() {
+      const n = cards.length;
+      const mid = (n - 1) / 2;
+      cards.forEach((el, i) => {
+        const off = i - mid;
+        let x = off * spread;
+        let rot = off * 7; // swing from the lanyard
+        let y = Math.abs(off) * 8; // outer cards hang slightly lower
+        let z = -Math.abs(off) * 20;
+        let scale = 1;
+        let ry = -off * 6; // slight 3D turn toward the centre
+        let zIndex = 10 - Math.abs(i - active);
+
+        if (active !== null) {
+          const d = i - active;
+          if (d !== 0) {
+            // push neighbours away from the active card so it shows in full
+            x += (Math.sign(d) * (spread * 0.55)) / Math.max(1, Math.abs(d) * 0.6);
+            rot = rot * 0.8 + Math.sign(d) * 3;
+            ry = -Math.sign(d) * 18;
+            z -= 40;
+          } else {
+            rot = 0;
+            ry = 0;
+            y = 14;
+            z = 90;
+            scale = 1.1;
+            zIndex = 50;
+          }
+        }
+        el.style.zIndex = String(zIndex);
+        el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotate(${rot}deg) rotateY(${ry}deg) scale(${scale})`;
+        el.classList.toggle("active", i === active);
+        el.classList.toggle("edge", i === n - 1 && i !== active);
+      });
+    }
+
+    function setActive(i) {
+      if (active !== i) {
+        active = i;
+        layout();
+      }
+    }
+
+    function fit() {
+      const w = stage.clientWidth;
+      const n = cards.length;
+      const cardW = parseFloat(getComputedStyle(root).getPropertyValue("--card-w"));
+      // keep the whole fan inside the container, and shrink cards on small screens
+      const scaleDown = w < 640 ? 0.78 : 1;
+      root.style.setProperty("--card-w", 250 * scaleDown + "px");
+      root.style.setProperty("--card-h", 340 * scaleDown + "px");
+      spread = Math.min(150 * scaleDown, (w - 250 * scaleDown - 40) / Math.max(1, n - 1));
+      layout();
+    }
+    window.addEventListener("resize", fit);
+    fit();
+
+    // Leaving the stage settles the fan back to a neutral state with the middle card forward
+    const onLeave = () => {
+      active = Math.floor(cards.length / 2);
+      layout();
+    };
+    stage.addEventListener("mouseleave", onLeave);
+
+    return () => {
+      window.removeEventListener("resize", fit);
+      stage.removeEventListener("mouseleave", onLeave);
+      stage.innerHTML = "";
+    };
+  }, []);
 
   return (
-    <div className="team-lanyard">
-      <div className="team-lanyard-grid">
-        {PEOPLE.map((p, i) => (
-          <IdCard
-            key={p.id}
-            person={p}
-            index={i}
-            active={active === i}
-            onActivate={() => setActive(i)}
-          />
-        ))}
-      </div>
-      <p className="team-lanyard-note">Click a card to detach it from the strip.</p>
+    <div className="team-idcards" ref={rootRef}>
+      <div className="idc-stage" id="stage" ref={stageRef}></div>
 
       <style>{`
-        .team-lanyard {
-          width: 100%;
-          padding: 10px 0 0;
-        }
-        .team-lanyard-grid {
-          display: flex;
-          justify-content: center;
-          align-items: flex-start;
-          gap: clamp(28px, 6vw, 90px);
-          flex-wrap: wrap;
-          min-height: 560px;
-        }
-        .lanyard-col {
-          width: 270px;
-          display: flex;
-          justify-content: center;
-        }
-        .lanyard-wrap {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          width: 270px;
-          position: relative;
-          will-change: transform;
-        }
-        @keyframes lanyard-sway {
-          0%, 100% { rotate: 0deg; }
-          20% { rotate: 1.2deg; }
-          50% { rotate: -0.8deg; }
-          75% { rotate: 1deg; }
-        }
-        .lanyard-strap {
-          width: 28px;
-          height: 150px;
-          background: linear-gradient(180deg, #cfd3d8 0%, #e7e9ec 35%, #c2c7cd 100%);
-          border-radius: 3px 3px 0 0;
-          position: relative;
-          box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          overflow: hidden;
-        }
-        .lanyard-strap::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: repeating-linear-gradient(
-            180deg,
-            rgba(0,0,0,0.035) 0px,
-            rgba(0,0,0,0.035) 2px,
-            transparent 2px,
-            transparent 10px
-          );
-        }
-        .lanyard-strap-text {
-          position: relative;
-          font-size: 9px;
-          font-weight: 700;
-          letter-spacing: 0.32em;
-          color: #415463;
-          writing-mode: vertical-rl;
-          transform: rotate(180deg);
-          user-select: none;
-        }
-        .lanyard-clip {
-          width: 40px;
-          height: 26px;
-          background: linear-gradient(180deg, #d9dce1, #9ea5ae);
-          border: none;
-          border-radius: 5px 5px 7px 7px;
-          margin-top: -2px;
-          position: relative;
-          z-index: 3;
-          cursor: pointer;
-          box-shadow: 0 2px 4px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.7);
-          padding: 0;
-        }
-        .lanyard-clip-inner {
-          display: block;
-          width: 16px;
-          height: 6px;
-          background: #7f8791;
-          border-radius: 2px;
-          margin: 10px auto 0;
-          box-shadow: inset 0 1px 2px rgba(0,0,0,0.35);
-        }
-        .lanyard-hook {
-          height: 22px;
-          width: 2px;
-          background: #9aa3ad;
-          position: relative;
-          margin-top: -1px;
-          z-index: 2;
-          transition: all 0.35s ease;
-          transform-origin: top center;
-        }
-        .lanyard-hook-ring {
-          position: absolute;
-          bottom: -10px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 16px;
-          height: 16px;
-          border: 2px solid #a6aeb7;
-          border-radius: 50%;
-          background: transparent;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-        }
-        .hook-off {
-          opacity: 0.6;
-          transform: scaleY(0.7);
-        }
-        .hook-off .lanyard-hook-ring {
-          border-color: #8a939d;
-        }
+  .team-idcards {
+    --bg: #09090a;
+    --card-w: 250px;
+    --card-h: 340px;
+    --strap: #d9d9de;
+    --text: #f4f4f6;
+    --muted: #b8b8c0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
 
-        .idcard {
-          width: 250px;
-          background: #f7f7f5;
-          border-radius: 16px;
-          margin-top: 10px;
-          padding: 16px 16px 18px;
-          box-shadow: 0 18px 35px rgba(0,0,0,0.28), 0 2px 4px rgba(0,0,0,0.12);
-          cursor: pointer;
-          position: relative;
-          transform-origin: 50% -30px;
-          transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, opacity 0.25s ease;
-          border: 1px solid rgba(0,0,0,0.08);
-        }
-        .idcard:hover {
-          box-shadow: 0 26px 45px rgba(0,0,0,0.32), 0 3px 6px rgba(0,0,0,0.14);
-        }
-        .idcard-attached {
-          animation: card-hang 4.8s ease-in-out infinite;
-        }
-        @keyframes card-hang {
-          0%, 100% { transform: perspective(900px) rotateZ(0deg) rotateY(0deg); }
-          20% { transform: perspective(900px) rotateZ(-0.8deg) rotateY(-1.5deg); }
-          50% { transform: perspective(900px) rotateZ(0.7deg) rotateY(1.2deg); }
-          75% { transform: perspective(900px) rotateZ(-0.4deg) rotateY(-0.8deg); }
-        }
-        .idcard-dropping {
-          transform: translateY(28px) rotate(8deg) scale(0.98) !important;
-          opacity: 0.7;
-          transition: transform 0.22s ease-in, opacity 0.22s ease-in;
-        }
-        .idcard-detached {
-          transform: translateY(140px) rotate(-10deg) scale(0.96) !important;
-          opacity: 0;
-          pointer-events: none;
-          transition: transform 0.45s cubic-bezier(0.4, 0.8, 0.5, 1), opacity 0.35s ease;
-        }
+  /* ---------- Stage ---------- */
+  .idc-stage {
+    position: relative;
+    height: calc(var(--card-h) + 220px);
+    perspective: 1400px;
+    perspective-origin: 50% 30%;
+    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+  }
 
-        .idcard-slot {
-          width: 52px;
-          height: 8px;
-          background: #dfe3e7;
-          border-radius: 6px;
-          margin: 0 auto 14px;
-          box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
-        }
-        .idcard-photo {
-          width: 100%;
-          aspect-ratio: 4 / 4.6;
-          overflow: hidden;
-          border-radius: 6px;
-          background: #d9dde1;
-        }
-        .idcard-photo img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center 20%;
-          display: block;
-          filter: saturate(0.75) contrast(1.02) brightness(0.98);
-        }
-        .idcard-body {
-          padding-top: 16px;
-          color: #18222b;
-        }
-        .idcard-name {
-          font-size: 22px;
-          line-height: 1.15;
-          font-weight: 600;
-          letter-spacing: -0.01em;
-          color: #18222b;
-          margin: 0;
-          font-family: "DM Sans", system-ui, -apple-system, sans-serif;
-        }
-        .idcard-role {
-          margin: 7px 0 0;
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          color: #5a6a76;
-        }
-        .idcard-meta {
-          margin-top: 18px;
-          padding-top: 12px;
-          border-top: 1px solid rgba(0,0,0,0.1);
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 10px;
-          font-size: 11px;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: #6b7781;
-          font-weight: 600;
-        }
-        .idcard-company {
-          color: #23729A;
-        }
-        .lanyard-hint {
-          margin-top: 14px;
-          font-size: 11px;
-          color: rgba(207, 230, 242, 0.55);
-          letter-spacing: 0.04em;
-          text-align: center;
-        }
-        .team-lanyard-note {
-          margin-top: 10px;
-          text-align: center;
-          font-size: 12px;
-          color: rgba(207, 230, 242, 0.45);
-          letter-spacing: 0.02em;
-        }
-        @media (max-width: 640px) {
-          .team-lanyard-grid { min-height: 0; gap: 20px; }
-          .lanyard-col, .lanyard-wrap { width: 240px; }
-          .idcard { width: 230px; }
-          .lanyard-strap { height: 120px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .lanyard-wrap, .idcard, .idcard-attached { animation: none !important; transition: none !important; }
-        }
+  /* ---------- Card (positioned by JS) ---------- */
+  .idc-card {
+    position: absolute;
+    left: 50%;
+    top: 140px;
+    width: var(--card-w);
+    height: var(--card-h);
+    margin-left: calc(var(--card-w) / -2);
+    transform-origin: 50% 0%;
+    transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.2, .9, .25, 1.05), filter .4s;
+    cursor: pointer;
+    outline: none;
+    will-change: transform;
+  }
+  .idc-card:focus-visible .idc-face { box-shadow: 0 0 0 3px #fff; }
+
+  /* Lanyard strap + clip */
+  .idc-strap {
+    position: absolute;
+    left: 50%;
+    top: -130px;
+    width: 26px;
+    height: 140px;
+    margin-left: -13px;
+    background:
+      repeating-linear-gradient(115deg, rgba(0,0,0,.14) 0 2px, transparent 2px 5px),
+      linear-gradient(90deg, #a9a9b0, var(--strap) 40%, #f2f2f5 60%, #a9a9b0);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 70%);
+    transform: translateZ(2px);
+    pointer-events: none;
+  }
+  .idc-clip {
+    position: absolute;
+    left: 50%;
+    top: -26px;
+    width: 38px;
+    height: 24px;
+    margin-left: -19px;
+    border-radius: 6px 6px 8px 8px;
+    background: linear-gradient(180deg, #f5f5f8, #a8a8b0);
+    box-shadow: 0 3px 6px rgba(0,0,0,.5), inset 0 -2px 0 rgba(0,0,0,.2);
+    transform: translateZ(4px);
+    pointer-events: none;
+  }
+  .idc-clip::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -8px;
+    width: 10px; height: 12px;
+    margin-left: -5px;
+    border-radius: 0 0 4px 4px;
+    background: #8b8b94;
+  }
+  .idc-slot {
+    position: absolute;
+    left: 50%; top: 10px;
+    width: 56px; height: 9px;
+    margin-left: -28px;
+    border-radius: 6px;
+    background: #050506;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.15);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* ---------- Flip wrapper ---------- */
+  .idc-flipper {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.3, .8, .25, 1);
+  }
+  .idc-card.flipped .idc-flipper { transform: rotateY(180deg); }
+
+  .idc-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #16161a;
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 24px 40px -18px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.06) inset;
+    transition: box-shadow .4s;
+  }
+
+  /* Rainbow edge that shows on the active card */
+  .idc-face.idc-front::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from 210deg, #7fffd4, #6ea8ff, #c77dff, #ff7eb6, #ffd27d, #7fffd4);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity .4s;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .idc-card.active .idc-face.idc-front::before { opacity: 1; }
+  .idc-card.active .idc-face { box-shadow: 0 40px 60px -20px rgba(0,0,0,.95), 0 0 40px -8px rgba(140,160,255,.35); }
+
+  /* Photo */
+  .idc-photo {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center 20%;
+    filter: grayscale(1) contrast(1.05) brightness(.85);
+    transform: scale(1.02);
+    transition: filter .5s, transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .idc-card.active .idc-photo { filter: grayscale(0) contrast(1.02) brightness(1); transform: scale(1.1); }
+  .idc-photo.idc-fallback {
+    background: linear-gradient(160deg, #3a3a44, #121216);
+    display: grid; place-items: center;
+    font-size: 4rem; font-weight: 700; color: rgba(255,255,255,.35);
+  }
+
+  /* Dim overlay for non-active cards */
+  .idc-shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+  }
+
+  .idc-id-pill, .idc-tag {
+    position: absolute;
+    top: 16px;
+    font-size: .68rem;
+    letter-spacing: .08em;
+    font-weight: 600;
+    z-index: 3;
+  }
+  .idc-id-pill {
+    left: 16px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .idc-tag {
+    right: 18px;
+    color: rgba(255,255,255,.85);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .idc-card.active .idc-tag, .idc-card.edge .idc-tag { opacity: 1; }
+
+  /* Name + designation */
+  .idc-info {
+    position: absolute;
+    left: 20px; right: 64px; bottom: 22px;
+    z-index: 3;
+    transition: transform .4s;
+  }
+  .idc-name {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 2px 10px rgba(0,0,0,.6);
+  }
+  .idc-role {
+    margin-top: 6px;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .idc-card.active .idc-info { transform: translateY(-4px); }
+
+  /* Flip button */
+  .idc-flip-btn {
+    position: absolute;
+    right: 14px; bottom: 16px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    cursor: pointer;
+    z-index: 4;
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity .3s, transform .3s, background .2s;
+  }
+  .idc-card.active .idc-flip-btn { opacity: 1; transform: scale(1); }
+  .idc-flip-btn:hover { background: rgba(255,255,255,.28); }
+  .idc-flip-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .idc-flip-btn svg { width: 17px; height: 17px; }
+
+  /* Back face */
+  .idc-face.idc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(165deg, #1d1d24, #0e0e11);
+    padding: 70px 22px 22px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .idc-back .idc-b-name { font-size: 1.15rem; font-weight: 600; }
+  .idc-back .idc-b-role { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: -8px; }
+  .idc-back .idc-bio { font-size: .88rem; line-height: 1.55; color: #cfcfd6; }
+  .idc-back .idc-links { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: .82rem; }
+  .idc-back .idc-links a {
+    color: #fff; text-decoration: none;
+    padding: 8px 12px; border-radius: 10px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    transition: background .2s;
+  }
+  .idc-back .idc-links a:hover { background: rgba(255,255,255,.16); }
+  .idc-back .idc-flip-btn { opacity: 1; transform: none; }
+
+  /* Ground shadow under the fan */
+  .idc-stage::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: 8px;
+    width: 70%; height: 40px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .idc-card, .idc-flipper, .idc-photo { transition-duration: .01s; }
+  }
       `}</style>
     </div>
   );
