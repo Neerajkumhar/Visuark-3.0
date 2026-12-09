@@ -13,6 +13,7 @@ import { Reveal } from "./Reveal";
 import TeamLanyard from "./components/TeamLanyard";
 import PerspectiveCards from "./components/PerspectiveCards";
 import CardScroller3D from "./components/CardScroller3D";
+import ClientSay from "./components/ClientSay";
 
 gsap.registerPlugin(ScrollTrigger);
 const ICONS = { film: Film, scissors: Scissors, code: Code2, smartphone: Smartphone, palette: Palette, trending: TrendingUp };
@@ -520,7 +521,7 @@ export default function App() {
         <PerspectiveCards />
         <CardScroller3D />
         <MarqueeBand />
-        <LogoStrip />
+        <ClientSay />
         <WorkSection />
         <Services />
         <About />
