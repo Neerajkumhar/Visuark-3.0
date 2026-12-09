@@ -34,10 +34,10 @@ export default function ClientSay() {
     var W, H, cx, cy, R, k, sz, hx, hy;
     function layout() {
       W = st.clientWidth; H = st.clientHeight;
-      k = clamp(W / 980, .75, 1.35); sz = 77 * k;
+      k = clamp(W / 980, .75, 1.3); sz = 77 * k;
       st.style.setProperty("--k", k);
-      cx = W / 2; cy = H * .88;
-      R = W < 700 ? W * .28 : Math.min(W * .19, cy - sz * 0.65);
+      cx = W / 2; cy = H * .82;
+      R = W < 700 ? W * .28 : Math.min(W * .2, cy - sz * 0.5);
       var s = st.getBoundingClientRect(), h = hb.getBoundingClientRect();
       hx = h.left - s.left + h.width / 2; hy = h.top - s.top + h.height / 2;
     }
@@ -119,10 +119,10 @@ export default function ClientSay() {
   width:100%; margin:0; padding:0;
 }
 @media (prefers-color-scheme:dark){.csay-root{--bg:#0e0f11;--ink:#f1f2f4;--pill:#2b2c30;--pill-ink:#eee;--ring:rgba(255,255,255,.12)}}
-.cs-stage{--k:1;position:relative;width:100%;height:96vh;min-height:720px;overflow:hidden}
+.cs-stage{--k:1;position:relative;width:100%;height:60vh;min-height:430px;overflow:hidden}
 
 /* heading */
-.cs-head{position:absolute;left:50%;top:85%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(12px*var(--k));
+.cs-head{position:absolute;left:50%;top:82%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(12px*var(--k));
   font-size:calc(36px*var(--k));letter-spacing:-.02em;white-space:nowrap}
 
 /* chat bubble (heading + flyers) */

@@ -222,7 +222,7 @@ function WorkSection() {
   const [active, setActive] = useState("All");
   const items = useMemo(() => (active === "All" ? WORK : WORK.filter((w) => w.filter === active)), [active]);
   return (
-    <section id="work" className="py-20 sm:py-28 relative overflow-hidden">
+    <section id="work" className="pt-10 sm:pt-14 pb-20 sm:pb-28 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-brand/[0.04] rounded-full blur-3xl pointer-events-none" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
