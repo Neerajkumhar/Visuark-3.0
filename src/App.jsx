@@ -1,7 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState, Suspense } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, ContactShadows } from "@react-three/drei";
-import * as THREE from "three";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -29,87 +26,6 @@ function useScrolled() {
   const [s, setS] = useState(false);
   useEffect(() => { const on = () => setS(window.scrollY > 20); on(); window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on); }, []);
   return s;
-}
-
-/* ---------- 3D HERO (brand glass "V") ---------- */
-function VMark({ scrollRef }) {
-  const group = useRef();
-  const mat = useRef();
-  const shape = useMemo(() => {
-    const s = new THREE.Shape();
-    s.moveTo(-1.35, 1.6); s.lineTo(-0.72, 1.6); s.lineTo(0, -0.15); s.lineTo(0.72, 1.6);
-    s.lineTo(1.35, 1.6); s.lineTo(0.32, -1.55); s.lineTo(-0.32, -1.55); s.closePath();
-    return s;
-  }, []);
-  const geoArgs = useMemo(() => [shape, { depth: 0.55, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.08, bevelSegments: 4, curveSegments: 28 }], [shape]);
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-    const scroll = scrollRef?.current || 0;
-    if (group.current) {
-      group.current.rotation.y = Math.sin(t * 0.35) * 0.25 + scroll * 1.6;
-      group.current.rotation.x = Math.cos(t * 0.25) * 0.08 - 0.12 + scroll * 0.25;
-      group.current.position.y = Math.sin(t * 0.6) * 0.08 - scroll * 0.5;
-      group.current.position.x = scroll * 0.4;
-    }
-    if (mat.current) mat.current.emissiveIntensity = 0.28 + Math.sin(t * 0.8) * 0.08;
-  });
-  return (
-    <group ref={group} position={[0.2, 0.1, 0]}>
-      <mesh castShadow receiveShadow>
-        <extrudeGeometry args={geoArgs} />
-        <meshPhysicalMaterial ref={mat} color="#8fd3ef" metalness={0.15} roughness={0.08} transmission={0.92}
-          thickness={1.2} ior={1.45} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={2.2}
-          emissive="#379ED2" emissiveIntensity={0.28} transparent opacity={0.96} />
-      </mesh>
-      <mesh scale={[1.01, 1.01, 1.01]}>
-        <extrudeGeometry args={geoArgs} />
-        <meshBasicMaterial color="#B4DBEE" wireframe transparent opacity={0.07} />
-      </mesh>
-    </group>
-  );
-}
-function OrbitRing({ radius = 2.2, speed = 0.2, color = "#76BDE0", tilt = [1.2, 0.2, 0] }) {
-  const ref = useRef();
-  useFrame((state) => { const t = state.clock.getElapsedTime() * speed; if (ref.current) { ref.current.rotation.z = t; ref.current.rotation.x = tilt[0] + Math.sin(t * 0.5) * 0.05; ref.current.rotation.y = tilt[1]; } });
-  return <mesh ref={ref}><torusGeometry args={[radius, 0.012, 16, 140]} /><meshBasicMaterial color={color} transparent opacity={0.35} /></mesh>;
-}
-function FloatingDot({ pos, color = "#B4DBEE", size = 0.05 }) {
-  const ref = useRef();
-  useFrame((state) => { const t = state.clock.getElapsedTime(); if (ref.current) ref.current.position.y = pos[1] + Math.sin(t * 1.2 + pos[0]) * 0.15; });
-  return <mesh ref={ref} position={pos}><sphereGeometry args={[size, 20, 20]} /><meshBasicMaterial color={color} transparent opacity={0.8} /></mesh>;
-}
-function HeroScene({ scrollRef }) {
-  const group = useRef();
-  useFrame((state) => { const mx = state.pointer.x * 0.22; const my = state.pointer.y * 0.12; if (group.current) { group.current.rotation.y += (mx - group.current.rotation.y) * 0.03; group.current.rotation.x += (-my - group.current.rotation.x) * 0.03; } });
-  return (
-    <>
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[4, 5, 4]} intensity={2.4} color="#dff3ff" />
-      <pointLight position={[-4, 2, 3]} intensity={18} color="#379ED2" distance={12} />
-      <pointLight position={[4, -2, 2]} intensity={10} color="#76BDE0" distance={10} />
-      <spotLight position={[0, 6, 4]} intensity={8} angle={0.5} penumbra={1} color="#B4DBEE" />
-      <group ref={group}>
-        <Float speed={1.4} rotationIntensity={0.2} floatIntensity={0.35}><VMark scrollRef={scrollRef} /></Float>
-        <OrbitRing radius={2.3} speed={0.18} color="#76BDE0" tilt={[1.1, 0.3, 0]} />
-        <OrbitRing radius={2.7} speed={-0.12} color="#379ED2" tilt={[0.5, 1.1, 0]} />
-        <FloatingDot pos={[-2.4, 1.2, -1]} color="#B4DBEE" size={0.05} />
-        <FloatingDot pos={[2.5, -0.8, -0.5]} color="#76BDE0" size={0.04} />
-        <FloatingDot pos={[1.8, 1.6, -1.5]} color="#379ED2" size={0.035} />
-        <FloatingDot pos={[-1.8, -1.4, -0.8]} color="#D7EEF8" size={0.045} />
-      </group>
-      <ContactShadows position={[0, -2.2, 0]} opacity={0.35} scale={10} blur={2.2} far={4} color="#061a24" />
-      <Environment preset="city" />
-    </>
-  );
-}
-function Hero3D({ scrollRef }) {
-  return (
-    <div className="absolute inset-0">
-      <Canvas camera={{ position: [0, 0, 6.2], fov: 45 }} dpr={[1, 1.7]} gl={{ antialias: true, alpha: true }}>
-        <Suspense fallback={null}><HeroScene scrollRef={scrollRef} /></Suspense>
-      </Canvas>
-    </div>
-  );
 }
 
 /* ---------- LAYOUT ---------- */
@@ -145,18 +61,49 @@ function Navbar() {
   );
 }
 
-function Hero({ scrollRef }) {
+function Hero() {
   return (
     <section id="home" className="hero-section relative min-h-[108vh] flex items-end overflow-hidden bg-[#0C2A3A]">
-      <div className="absolute inset-0">
-        <Hero3D scrollRef={scrollRef} />
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_70%_45%,rgba(55,158,210,0.28),transparent_70%)]" />
+        <div className="glow-orb w-[34rem] h-[34rem] bg-brand/20 -top-24 right-[8%]" />
+        <div className="glow-orb w-[20rem] h-[20rem] bg-sky/10 bottom-10 left-[8%]" />
+        <svg className="absolute right-[-6%] top-[8%] w-[min(78vw,760px)] h-auto text-sky/20" viewBox="0 0 700 700" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#B4DBEE" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#379ED2" stopOpacity="0.1" />
+            </linearGradient>
+          </defs>
+          <g className="hero-spin" style={{ transformOrigin: '350px 350px' }}>
+            <circle cx="350" cy="350" r="250" stroke="url(#mg)" strokeWidth="1" />
+            <circle cx="350" cy="350" r="250" stroke="#76BDE0" strokeWidth="1.5" strokeDasharray="18 26 6 26" opacity="0.7" />
+            <circle cx="350" cy="350" r="185" stroke="#B4DBEE" strokeWidth="1" strokeDasharray="2 14" opacity="0.5" />
+          </g>
+          <g className="hero-spin-rev" style={{ transformOrigin: '350px 350px' }}>
+            <ellipse cx="350" cy="350" rx="320" ry="170" stroke="#76BDE0" strokeWidth="1" opacity="0.45" />
+            <ellipse cx="350" cy="350" rx="170" ry="320" stroke="#379ED2" strokeWidth="1" opacity="0.25" />
+          </g>
+          <g className="hero-float" style={{ transformOrigin: '350px 350px' }}>
+            <path d="M350 120 L390 250 L530 250 L418 330 L458 460 L350 380 L242 460 L282 330 L170 250 L310 250 Z" stroke="#B4DBEE" strokeWidth="1" opacity="0.22" />
+            <path d="M250 350 L350 190 L450 350 L350 510 Z" stroke="#76BDE0" strokeWidth="1.2" opacity="0.35" />
+            <circle cx="350" cy="350" r="6" fill="#76BDE0" opacity="0.9" />
+            <circle cx="350" cy="100" r="4" fill="#B4DBEE" opacity="0.8" />
+            <circle cx="600" cy="350" r="3" fill="#379ED2" opacity="0.8" />
+            <circle cx="100" cy="350" r="3" fill="#379ED2" opacity="0.8" />
+            <circle cx="350" cy="600" r="4" fill="#B4DBEE" opacity="0.8" />
+            <line x1="350" y1="100" x2="350" y2="135" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
+            <line x1="350" y1="565" x2="350" y2="600" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
+            <line x1="100" y1="350" x2="135" y2="350" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
+            <line x1="565" y1="350" x2="600" y2="350" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
+          </g>
+          <path className="hero-dash" d="M80 560 C 200 520, 280 620, 400 540 S 600 420, 640 460" stroke="url(#mg)" strokeWidth="1.5" strokeDasharray="10 14" opacity="0.55" />
+        </svg>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0C2A3A]/88 via-[#0C2A3A]/45 to-[#0C2A3A]/10 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0C2A3A] via-transparent to-[#0C2A3A]/20 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0C2A3A] via-[#0C2A3A]/82 to-[#0C2A3A]/25 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0C2A3A] via-transparent to-[#0C2A3A]/30 pointer-events-none" />
       <div className="grid-lines" />
       <div className="grain absolute inset-0" />
-      <div className="glow-orb w-[30rem] h-[30rem] bg-brand/20 -top-20 right-[10%]" />
-      <div className="glow-orb w-[18rem] h-[18rem] bg-sky/10 bottom-20 left-[10%]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full pt-36 pb-16 sm:pb-20">
         <div className="max-w-3xl hero-copy">
@@ -203,7 +150,6 @@ function Hero({ scrollRef }) {
     </section>
   );
 }
-
 function LogoStrip() {
   const logos = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
   return (
@@ -556,7 +502,6 @@ function Footer() {
 }
 
 export default function App() {
-  const scrollRef = useRef(0);
   const root = useRef(null);
   const [reduceMotion, setReduceMotion] = useState(() => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -568,12 +513,6 @@ export default function App() {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      scrollRef.current = max > 0 ? Math.min(window.scrollY / Math.max(max * 0.35, 1), 1) : 0;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-kicker", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.1 });
@@ -591,7 +530,6 @@ export default function App() {
 
     return () => {
       ctx.revert();
-      window.removeEventListener("scroll", onScroll);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
@@ -606,7 +544,7 @@ export default function App() {
     <div ref={root} className="min-h-screen bg-[#F3F8FB] text-ink font-sans">
       <Navbar />
       <main>
-        <Hero scrollRef={scrollRef} />
+        <Hero />
         <MarqueeBand />
         <LogoStrip />
         <WorkSection />
@@ -626,3 +564,10 @@ export default function App() {
     </div>
   );
 }
+
+
+
+
+
+
+
