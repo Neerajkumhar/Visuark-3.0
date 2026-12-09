@@ -196,12 +196,12 @@ export default function TeamLanyard() {
 
       <style>{`
   .team-idcards {
-    --bg: #09090a;
+    --bg: #ffffff;
     --card-w: 250px;
     --card-h: 340px;
     --strap: #d9d9de;
-    --text: #f4f4f6;
-    --muted: #b8b8c0;
+    --text: #15445B;
+    --muted: rgba(21,68,91,0.62);
     background: var(--bg);
     color: var(--text);
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -235,7 +235,7 @@ export default function TeamLanyard() {
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(244,244,246,0.45);
+    color: rgba(21,68,91,0.55);
   }
   .idc-heading {
     margin: 0;
@@ -243,14 +243,14 @@ export default function TeamLanyard() {
     line-height: 0.95;
     font-weight: 500;
     letter-spacing: -0.04em;
-    color: #f4f4f6;
+    color: #15445B;
     max-width: 700px;
   }
   .idc-desc {
     margin: 28px 0 0;
     font-size: clamp(1rem, 1.5vw, 1.35rem);
     line-height: 1.55;
-    color: rgba(244,244,246,0.58);
+    color: rgba(21,68,91,0.65);
     font-weight: 400;
     max-width: 420px;
   }
@@ -350,8 +350,9 @@ export default function TeamLanyard() {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     background: #16161a;
+    color: #f4f4f6;
     border: 1px solid rgba(255,255,255,.14);
-    box-shadow: 0 24px 40px -18px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.06) inset;
+    box-shadow: 0 24px 40px -18px rgba(15,23,42,.38), 0 8px 20px rgba(15,23,42,.12), 0 2px 0 rgba(255,255,255,.06) inset;
     transition: box-shadow .4s;
   }
 
@@ -370,7 +371,7 @@ export default function TeamLanyard() {
     pointer-events: none;
   }
   .idc-card.active .idc-face.idc-front::before { opacity: 1; }
-  .idc-card.active .idc-face { box-shadow: 0 40px 60px -20px rgba(0,0,0,.95), 0 0 40px -8px rgba(140,160,255,.35); }
+  .idc-card.active .idc-face { box-shadow: 0 32px 54px -18px rgba(15,23,42,.42), 0 0 32px -6px rgba(55,158,210,.28); }
 
   .idc-photo {
     position: absolute; inset: 0;
@@ -439,7 +440,7 @@ export default function TeamLanyard() {
     font-size: .72rem;
     letter-spacing: .14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: #b8b8c0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -474,8 +475,8 @@ export default function TeamLanyard() {
     padding: 70px 22px 22px;
     display: flex; flex-direction: column; gap: 14px;
   }
-  .idc-back .idc-b-name { font-size: 1.15rem; font-weight: 600; }
-  .idc-back .idc-b-role { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: -8px; }
+  .idc-back .idc-b-name { font-size: 1.15rem; font-weight: 600; color: #f4f4f6; }
+  .idc-back .idc-b-role { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #b8b8c0; margin-top: -8px; }
   .idc-back .idc-bio { font-size: .88rem; line-height: 1.55; color: #cfcfd6; }
   .idc-back .idc-links { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: .82rem; }
   .idc-back .idc-links a {
@@ -494,7 +495,7 @@ export default function TeamLanyard() {
     left: 50%; bottom: 8px;
     width: 70%; height: 40px;
     transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent);
+    background: radial-gradient(closest-side, rgba(15,23,42,.12), transparent);
     pointer-events: none;
   }
 
@@ -504,14 +505,28 @@ export default function TeamLanyard() {
       min-height: auto;
     }
     .idc-right {
-      padding: 10px 28px 56px;
+      padding: 8px 24px 36px;
       order: 2;
     }
     .idc-left {
       order: 1;
     }
     .idc-stage {
-      height: calc(var(--card-h) + 180px);
+      height: calc(var(--card-h) + 160px);
+    }
+  }
+  @media (max-width: 640px) {
+    .idc-card {
+      top: 105px;
+    }
+    .idc-stage {
+      height: calc(var(--card-h) + 140px);
+    }
+    .idc-right {
+      padding: 4px 20px 24px;
+    }
+    .idc-desc {
+      margin-top: 16px;
     }
   }
 

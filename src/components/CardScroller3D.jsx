@@ -162,7 +162,6 @@ export default function CardScroller3D() {
   --bg:#ffffff; --ink:#111214; --muted:#8a8d93; --pill:#111214; --pill-ink:#fff;
   background:var(--bg);color:var(--ink);font-family:"Inter","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden; position:relative;
 }
-@media (prefers-color-scheme:dark){.cs-root{--bg:#0e0f11;--ink:#f1f2f4;--muted:#80838a;--pill:#f1f2f4;--pill-ink:#111214}}
 .cs-list{max-width:1360px;margin:0 auto;padding:0 20px}
 .cs-item{min-height:68vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:18px 0}
 .cs-card{position:relative;flex:0 1 860px;aspect-ratio:16/10;cursor:pointer}
@@ -177,7 +176,8 @@ export default function CardScroller3D() {
   font-size:12px;padding:5px 11px;border-radius:99px;opacity:0;transition:opacity .15s;white-space:nowrap}
 .cs-pill.on{opacity:1}
 @media (max-width:820px){
-  .cs-item{flex-direction:column;gap:16px;min-height:56vh;justify-content:center;padding:10px 0}
+  .cs-list{padding:16px}
+  .cs-item{flex-direction:column;gap:14px;min-height:auto;justify-content:center;padding:24px 0}
   .cs-card{flex:none;width:100%}
   .cs-cap{flex:none;width:100%}
   .cs-pill{display:none}
