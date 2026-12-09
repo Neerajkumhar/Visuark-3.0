@@ -114,11 +114,10 @@ export default function ClientSay() {
 
       <style>{`
 .csay-root{
-  --bg:#fff;--ink:#111214;--pill:#e9e9eb;--pill-ink:#111214;--ring:rgba(0,0,0,.07);
-  background:var(--bg);color:var(--ink);font-family:"Inter","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;
+  --bg:#ffffff;--ink:#111214;--pill:#e9e9eb;--pill-ink:#111214;--ring:rgba(0,0,0,.07);
+  background:#ffffff;color:var(--ink);font-family:"Inter","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;
   width:100%; margin:0; padding:0;
 }
-@media (prefers-color-scheme:dark){.csay-root{--bg:#0e0f11;--ink:#f1f2f4;--pill:#2b2c30;--pill-ink:#eee;--ring:rgba(255,255,255,.12)}}
 .cs-stage{--k:1;position:relative;width:100%;height:60vh;min-height:430px;overflow:hidden}
 
 /* heading */
@@ -140,7 +139,7 @@ export default function ClientSay() {
 
 /* image badges */
 .cs-badge{position:absolute;left:0;top:0;width:calc(77px*var(--k));height:calc(77px*var(--k));will-change:transform,opacity}
-.cs-disc{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--ring);display:flex;align-items:center;justify-content:center;padding:10px}
+.cs-disc{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(17,18,20,.16), 0 4px 10px rgba(17,18,20,.08), 0 0 0 1px rgba(17,18,20,.04);display:flex;align-items:center;justify-content:center;padding:10px}
 .cs-disc img{width:100%;height:100%;object-fit:contain;display:block}
 .cs-note{position:absolute;left:62%;bottom:88%;white-space:nowrap;background:var(--pill);color:var(--pill-ink);
   font-size:calc(13px*var(--k));padding:calc(8px*var(--k)) calc(14px*var(--k));border-radius:calc(14px*var(--k));opacity:0;pointer-events:none}
