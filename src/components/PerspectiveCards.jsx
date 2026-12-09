@@ -60,7 +60,7 @@ export default function PerspectiveCards() {
 
     /* ---------- Parallax + float ---------- */
     let tx = 0, ty = 0, mx = 0, my = 0, pointerActive = false, lbOpen = false;
-    let closingIndex = -1;
+    let pinnedIndex = -1; // freeze card while open/closing so it returns to the same spot
     let raf = 0;
 
     const onPointerMove = (e) => {
@@ -83,7 +83,7 @@ export default function PerspectiveCards() {
       my += (ty - my) * 0.06;
       if (!reduce) {
         els.forEach((el, i) => {
-          if (i === closingIndex) return; // freeze at current spot while closing
+          if (i === pinnedIndex) return; // keep source card fixed during open/close
           const c = CARDS[i];
           const d = c.depth;
           const bob = Math.sin(t * 0.0009 + i * 1.7) * 6 * d;
@@ -97,7 +97,7 @@ export default function PerspectiveCards() {
         });
       } else {
         els.forEach((el, i) => {
-          if (i === closingIndex) return;
+          if (i === pinnedIndex) return;
           const c = CARDS[i];
           el.style.transform = `rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg)`;
         });
@@ -140,7 +140,7 @@ export default function PerspectiveCards() {
 
     function openLB(i) {
       if (lbOpen) return;
-      closingIndex = -1;
+      pinnedIndex = i; // freeze this card at its exact spot so close returns here
       lbOpen = true; cur = i;
       lb.setAttribute("aria-hidden", "false");
       lbImg.style.backgroundImage = bg(CARDS[i]);
@@ -160,16 +160,16 @@ export default function PerspectiveCards() {
       if (!lbOpen) return;
       lbOpen = false;
       const done = cur;
-      closingIndex = done; // freeze the source card so target doesn't drift
       lb.classList.remove("open");
       lb.setAttribute("aria-hidden", "true");
       lbImg.classList.remove("no-anim");
+      // animate back to the same (frozen) card position
       setRect(cardRect(done), 10);
       setTimeout(() => {
         if (lbOpen) return;
         els[done].classList.remove("hidden");
         lbImg.classList.remove("show");
-        closingIndex = -1;
+        pinnedIndex = -1; // resume floating only after it lands back
         els[done].focus({ preventScroll: true });
       }, 620);
     }
@@ -182,6 +182,7 @@ export default function PerspectiveCards() {
       setTimeout(() => {
         els[prev].classList.remove("hidden");
         els[next].classList.add("hidden");
+        pinnedIndex = next; // keep the current card pinned for a clean close
         cur = next;
         lbImg.style.backgroundImage = bg(CARDS[next]);
         placeCaption();
