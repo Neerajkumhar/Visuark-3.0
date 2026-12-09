@@ -65,15 +65,15 @@ function Navbar() {
 
 function Hero({ reduceMotion }) {
   return (
-    <section id="home" className="hero-section relative min-h-[108vh] flex items-end overflow-hidden bg-[#0C2A3A]">
+    <section id="home" className="hero-section relative min-h-[108vh] flex items-end overflow-hidden bg-[#0a0a0a]">
       <div className="absolute inset-0">
         <BackgroundCubesGrid
           variant="perspective"
           className="-z-0"
-          baseColor="#123E55"
-          waveColor="#76BDE0"
-          backgroundColor="#0C2A3A"
-          glow={1.1}
+          baseColor="#1a1a1a"
+          waveColor="#d6d6d6"
+          backgroundColor="#0a0a0a"
+          glow={0.9}
           amplitude={0.65}
           tilt={0.72}
           idleRipples={!reduceMotion}
@@ -81,49 +81,49 @@ function Hero({ reduceMotion }) {
           gap={0.1}
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0C2A3A]/90 via-[#0C2A3A]/55 to-[#0C2A3A]/15 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0C2A3A] via-transparent to-[#0C2A3A]/35 pointer-events-none" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_35%_45%,rgba(12,42,58,0.15),rgba(12,42,58,0.75))]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/55 to-[#0a0a0a]/15 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-[#0a0a0a]/35 pointer-events-none" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_35%_45%,rgba(10,10,10,0.15),rgba(10,10,10,0.78))]" />
       <div className="grain absolute inset-0 pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full pt-36 pb-16 sm:pb-20">
         <div className="max-w-3xl hero-copy">
-          <p className="hero-kicker inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.22em] uppercase text-sky/90 mb-7">
-            <span className="inline-block h-px w-8 bg-sky/80" />Digital Agency / India
+          <p className="hero-kicker inline-flex items-center gap-3 text-[12px] font-semibold tracking-[0.22em] uppercase text-white/60 mb-7">
+            <span className="inline-block h-px w-8 bg-white/50" />Digital Agency / India
           </p>
           <h1 className="hero-title font-display text-white">
             <span className="block hero-line">We design, build,</span>
-            <span className="block hero-line text-[#8ED0EC] italic">and film</span>
+            <span className="block hero-line text-white/65 italic">and film</span>
             <span className="block hero-line">for brands.</span>
           </h1>
-          <p className="hero-sub mt-7 text-base sm:text-lg text-[#CFE6F2]/78 max-w-xl leading-relaxed">
+          <p className="hero-sub mt-7 text-base sm:text-lg text-white/68 max-w-xl leading-relaxed">
             {BRAND.sub}
           </p>
           <div className="hero-cta mt-9 flex flex-wrap items-center gap-4">
             <a href="#work" className="btn-primary">See our work <ArrowRight size={18} /></a>
             <a href={BRAND.whatsapp} target="_blank" rel="noreferrer" className="btn-secondary">WhatsApp us <ArrowUpRight size={18} /></a>
           </div>
-          <div className="hero-tags mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#CFE6F2]/55 font-medium">
+          <div className="hero-tags mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/45 font-medium">
             {["Web & App", "Video & Shoot", "Design", "SMM / GMB / SEO"].map((t) => (
-              <span key={t} className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-sky" />{t}</span>
+              <span key={t} className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-white/45" />{t}</span>
             ))}
           </div>
         </div>
 
         <div className="mt-14 sm:mt-16 flex items-end justify-between gap-6">
-          <div className="flex items-center gap-4 text-[#CFE6F2]/55">
+          <div className="flex items-center gap-4 text-white/45">
             <div className="scroll-line" />
             <span className="text-[11px] tracking-[0.2em] uppercase">Scroll</span>
           </div>
           <div className="hidden sm:flex items-center gap-6 text-right">
             <div>
-              <p className="font-display text-3xl text-white">11<span className="text-brand">+</span></p>
-              <p className="text-[11px] tracking-[0.14em] uppercase text-[#CFE6F2]/50 mt-1">Brands worked with</p>
+              <p className="font-display text-3xl text-white">11<span className="text-white/45">+</span></p>
+              <p className="text-[11px] tracking-[0.14em] uppercase text-white/40 mt-1">Brands worked with</p>
             </div>
             <div className="w-px h-10 bg-white/15" />
             <div>
               <p className="font-display text-3xl text-white">6</p>
-              <p className="text-[11px] tracking-[0.14em] uppercase text-[#CFE6F2]/50 mt-1">Services under one roof</p>
+              <p className="text-[11px] tracking-[0.14em] uppercase text-white/40 mt-1">Services under one roof</p>
             </div>
           </div>
         </div>
