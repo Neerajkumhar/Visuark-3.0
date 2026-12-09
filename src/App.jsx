@@ -1,4 +1,5 @@
 ﻿import { useEffect, useMemo, useRef, useState } from "react";
+import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -61,49 +62,28 @@ function Navbar() {
   );
 }
 
-function Hero() {
+function Hero({ reduceMotion }) {
   return (
     <section id="home" className="hero-section relative min-h-[108vh] flex items-end overflow-hidden bg-[#0C2A3A]">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_70%_45%,rgba(55,158,210,0.28),transparent_70%)]" />
-        <div className="glow-orb w-[34rem] h-[34rem] bg-brand/20 -top-24 right-[8%]" />
-        <div className="glow-orb w-[20rem] h-[20rem] bg-sky/10 bottom-10 left-[8%]" />
-        <svg className="absolute right-[-6%] top-[8%] w-[min(78vw,760px)] h-auto text-sky/20" viewBox="0 0 700 700" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#B4DBEE" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#379ED2" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-          <g className="hero-spin" style={{ transformOrigin: '350px 350px' }}>
-            <circle cx="350" cy="350" r="250" stroke="url(#mg)" strokeWidth="1" />
-            <circle cx="350" cy="350" r="250" stroke="#76BDE0" strokeWidth="1.5" strokeDasharray="18 26 6 26" opacity="0.7" />
-            <circle cx="350" cy="350" r="185" stroke="#B4DBEE" strokeWidth="1" strokeDasharray="2 14" opacity="0.5" />
-          </g>
-          <g className="hero-spin-rev" style={{ transformOrigin: '350px 350px' }}>
-            <ellipse cx="350" cy="350" rx="320" ry="170" stroke="#76BDE0" strokeWidth="1" opacity="0.45" />
-            <ellipse cx="350" cy="350" rx="170" ry="320" stroke="#379ED2" strokeWidth="1" opacity="0.25" />
-          </g>
-          <g className="hero-float" style={{ transformOrigin: '350px 350px' }}>
-            <path d="M350 120 L390 250 L530 250 L418 330 L458 460 L350 380 L242 460 L282 330 L170 250 L310 250 Z" stroke="#B4DBEE" strokeWidth="1" opacity="0.22" />
-            <path d="M250 350 L350 190 L450 350 L350 510 Z" stroke="#76BDE0" strokeWidth="1.2" opacity="0.35" />
-            <circle cx="350" cy="350" r="6" fill="#76BDE0" opacity="0.9" />
-            <circle cx="350" cy="100" r="4" fill="#B4DBEE" opacity="0.8" />
-            <circle cx="600" cy="350" r="3" fill="#379ED2" opacity="0.8" />
-            <circle cx="100" cy="350" r="3" fill="#379ED2" opacity="0.8" />
-            <circle cx="350" cy="600" r="4" fill="#B4DBEE" opacity="0.8" />
-            <line x1="350" y1="100" x2="350" y2="135" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
-            <line x1="350" y1="565" x2="350" y2="600" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
-            <line x1="100" y1="350" x2="135" y2="350" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
-            <line x1="565" y1="350" x2="600" y2="350" stroke="#B4DBEE" strokeWidth="1" opacity="0.5" />
-          </g>
-          <path className="hero-dash" d="M80 560 C 200 520, 280 620, 400 540 S 600 420, 640 460" stroke="url(#mg)" strokeWidth="1.5" strokeDasharray="10 14" opacity="0.55" />
-        </svg>
+      <div className="absolute inset-0">
+        <BackgroundCubesGrid
+          variant="perspective"
+          className="-z-0"
+          baseColor="#123E55"
+          waveColor="#76BDE0"
+          backgroundColor="#0C2A3A"
+          glow={1.1}
+          amplitude={0.65}
+          tilt={0.72}
+          idleRipples={!reduceMotion}
+          gridSize={40}
+          gap={0.1}
+        />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0C2A3A] via-[#0C2A3A]/82 to-[#0C2A3A]/25 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0C2A3A] via-transparent to-[#0C2A3A]/30 pointer-events-none" />
-      <div className="grid-lines" />
-      <div className="grain absolute inset-0" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0C2A3A]/90 via-[#0C2A3A]/55 to-[#0C2A3A]/15 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0C2A3A] via-transparent to-[#0C2A3A]/35 pointer-events-none" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_35%_45%,rgba(12,42,58,0.15),rgba(12,42,58,0.75))]" />
+      <div className="grain absolute inset-0 pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full pt-36 pb-16 sm:pb-20">
         <div className="max-w-3xl hero-copy">
@@ -544,7 +524,7 @@ export default function App() {
     <div ref={root} className="min-h-screen bg-[#F3F8FB] text-ink font-sans">
       <Navbar />
       <main>
-        <Hero />
+        <Hero reduceMotion={reduceMotion} />
         <MarqueeBand />
         <LogoStrip />
         <WorkSection />
@@ -564,6 +544,9 @@ export default function App() {
     </div>
   );
 }
+
+
+
 
 
 
