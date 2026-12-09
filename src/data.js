@@ -1,7 +1,7 @@
 ﻿export const BRAND = {
   name: "Visuark",
-  tagline: "We build, design & film brands that get noticed.",
-  sub: "Web, app, video, design and growth — crafted as one clean story.",
+  tagline: "We design, build, and film for brands.",
+  sub: "Websites, apps, videos, and design — handled by one team.",
   phone: "+91 86199 49455",
   phone2: "+91 78785 39633",
   phoneHref: "tel:+918619949455",
@@ -21,17 +21,17 @@ export const NAV = [
 ];
 
 export const SERVICES = [
-  { icon: "film", title: "Shoot & Film", desc: "Model shoots, professional videography and cinematography that feel premium and real.", tags: ["Model shoot", "Videography", "Cinematography"] },
-  { icon: "scissors", title: "Video Editing", desc: "Reels, ads and brand films cut with rhythm, clarity and a strong hook.", tags: ["Reels", "Ad films", "Brand stories"] },
-  { icon: "code", title: "Web Development", desc: "Fast, clean websites that look sharp and turn visitors into enquiries.", tags: ["Websites", "Landing pages", "Web tech"] },
-  { icon: "smartphone", title: "App Development", desc: "Simple, reliable apps built around how your customers actually use them.", tags: ["Mobile apps", "Product UI", "MVPs"] },
-  { icon: "palette", title: "Graphic Design", desc: "Brand visuals and social creatives that stay consistent and stand out.", tags: ["Brand identity", "Social posts", "Creatives"] },
-  { icon: "trending", title: "Growth", desc: "SMM, Google Business Profile and SEO that bring the right people to you.", tags: ["SMM", "GMB", "SEO"] },
+  { icon: "film", title: "Shoot & Film", desc: "Model shoots, product videos, and brand films shot with care.", tags: ["Model shoot", "Videography", "Cinematography"] },
+  { icon: "scissors", title: "Video Editing", desc: "Reels, ads, and brand films edited with a clear pace and structure.", tags: ["Reels", "Ad films", "Brand stories"] },
+  { icon: "code", title: "Web Development", desc: "Fast, well-built websites that are easy to use and easy to trust.", tags: ["Websites", "Landing pages", "Web tech"] },
+  { icon: "smartphone", title: "App Development", desc: "Useful apps built around how your customers actually use them.", tags: ["Mobile apps", "Product UI", "MVPs"] },
+  { icon: "palette", title: "Graphic Design", desc: "Logos, posts, and brand visuals that look consistent everywhere.", tags: ["Brand identity", "Social posts", "Creatives"] },
+  { icon: "trending", title: "Growth", desc: "Social media, Google Business Profile, and SEO to help the right people find you.", tags: ["SMM", "GMB", "SEO"] },
 ];
 
 export const TEAM = [
-  { name: "Neeraj Kumhar", role: "Founder", initials: "NK", note: "Leads creative direction and the craft behind every Visuark project." },
-  { name: "Sunil Sharma", role: "CEO", initials: "SS", note: "Drives strategy, client partnerships and growth." },
+  { name: "Neeraj Kumhar", role: "Founder", initials: "NK", note: "Leads creative direction and hands-on production." },
+  { name: "Sunil Sharma", role: "CEO", initials: "SS", note: "Handles strategy, client relationships, and growth." },
 ];
 
 export const CLIENT_LOGOS = [
@@ -54,7 +54,7 @@ export const WORK = [
   {
     brand: "Monster Detailing",
     industry: "Automotive",
-    summary: "High-energy car visuals built to show the detail and the shine.",
+    summary: "Car visuals made to show the detail and finish.",
     workDone: ["Videography", "Reel edit", "Social content"],
     filter: "Video",
     slides: [
@@ -67,7 +67,7 @@ export const WORK = [
   {
     brand: "Rajbaan",
     industry: "Hospitality & Travel",
-    summary: "A visual story for a stay experience — warm, inviting, and shareable.",
+    summary: "Photo and video content for a stay experience, warm and inviting.",
     workDone: ["Cinematography", "Video edit", "Promo content"],
     filter: "Video",
     slides: [
@@ -80,7 +80,7 @@ export const WORK = [
   {
     brand: "Nirdesham Media",
     industry: "Media & Production",
-    summary: "Production support and sharp edits for content that holds attention.",
+    summary: "Production support and edits for content that holds attention.",
     workDone: ["Production", "Video editing", "Social reels"],
     filter: "Video",
     slides: [
@@ -93,7 +93,7 @@ export const WORK = [
   {
     brand: "Hudda Digital",
     industry: "Digital & Influencer",
-    summary: "Creator-led content and social edits designed to stop the scroll.",
+    summary: "Creator shoots and social edits made for regular posting.",
     workDone: ["Influencer shoot", "Reels", "SMM creatives"],
     filter: "Social",
     slides: [
@@ -106,7 +106,7 @@ export const WORK = [
   {
     brand: "VR Aqua",
     industry: "Product & Brand",
-    summary: "Clean product visuals and web presence that make the brand easy to trust.",
+    summary: "Product visuals and a web presence that make the brand easy to trust.",
     workDone: ["Product shoot", "Brand design", "Web presence"],
     filter: "Web",
     slides: [
@@ -119,7 +119,7 @@ export const WORK = [
   {
     brand: "Satlaa",
     industry: "Lifestyle & Brand",
-    summary: "A mix of film, design and social content shaped into one brand voice.",
+    summary: "Film, design, and social content brought together under one brand voice.",
     workDone: ["Brand film", "Graphic design", "Social content"],
     filter: "Design",
     slides: [
@@ -132,7 +132,7 @@ export const WORK = [
 ];
 
 export const TESTIMONIALS = [
-  { quote: "Visuark understood our brand fast and delivered visuals that actually felt like us. Clean, on time, and easy to work with.", name: "Client Partner", company: "Hospitality brand", avatar: "H" },
-  { quote: "The reels and shoot quality gave our page a real lift. The team knew exactly what would work on social.", name: "Brand Owner", company: "Consumer brand", avatar: "B" },
-  { quote: "From the website to the creatives, everything looked consistent and premium. One team for it all made it simple.", name: "Business Owner", company: "Local business", avatar: "L" },
+  { quote: "Visuark understood our brand quickly and delivered work that felt right for us. Clean, on time, and easy to work with.", name: "Client Partner", company: "Hospitality brand", avatar: "H" },
+  { quote: "The reels and shoot quality gave our page a real lift. The team knew what would work on social.", name: "Brand Owner", company: "Consumer brand", avatar: "B" },
+  { quote: "From the website to the creatives, everything looked consistent. Having one team for it all made things simple.", name: "Business Owner", company: "Local business", avatar: "L" },
 ];

@@ -80,7 +80,7 @@ function Hero() {
           <Reveal delay={1}>
             <h1 className="font-display font-bold tracking-[-0.04em] text-ink leading-[1.02] text-[clamp(2.4rem,6vw,4.6rem)]">
               We build, design
-              <span className="text-brand"> &amp; film</span> brands that get noticed.
+              <span className="text-brand"> and film</span> for brands.
             </h1>
           </Reveal>
           <Reveal delay={2}>
@@ -116,7 +116,7 @@ function Hero() {
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                 <div className="glass-dark rounded-2xl px-4 py-3 text-white">
                   <p className="text-[11px] uppercase tracking-[0.18em] text-white/70">Showreel</p>
-                  <p className="font-display font-semibold text-sm sm:text-base">Stories that move brands</p>
+                  <p className="font-display font-semibold text-sm sm:text-base">Selected work, in motion</p>
                 </div>
                 <a href="https://video-portfolio-puce.vercel.app/" target="_blank" rel="noreferrer" className="glass h-11 w-11 rounded-full flex items-center justify-center text-ink hover:scale-105 transition" aria-label="Open video portfolio">
                   <Play size={18} fill="currentColor" />
@@ -237,7 +237,7 @@ function WorkSection() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
             <div>
               <p className="section-label mb-3">Selected work</p>
-              <h2 className="section-title">Work that speaks<br className="hidden sm:block" /> for the brand.</h2>
+              <h2 className="section-title">Selected work,<br className="hidden sm:block" /> brand by brand.</h2>
               <p className="mt-4 text-ink/60 max-w-xl text-base sm:text-lg">A mix of shoots, edits, websites and social creatives — built brand by brand.</p>
             </div>
             <a href={BRAND.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-sea hover:text-ink transition shrink-0">
@@ -262,7 +262,7 @@ function WorkSection() {
           ))}
         </div>
         <Reveal>
-          <p className="mt-8 text-sm text-ink/45 text-center">Featured highlights across brands. Each project can hold reels, posts, and web work in one place.</p>
+          <p className="mt-8 text-sm text-ink/45 text-center">A few highlights across brands. Each project can include reels, posts, and web work.</p>
         </Reveal>
       </div>
     </section>
@@ -276,7 +276,7 @@ function Services() {
         <Reveal>
           <div className="max-w-2xl mb-12">
             <p className="section-label mb-3">Services</p>
-            <h2 className="section-title">Everything a brand needs,<br className="hidden sm:block" /> under one roof.</h2>
+            <h2 className="section-title">What we <em>do.</em></h2>
             <p className="mt-4 text-ink/60 text-base sm:text-lg">From the first shoot to the final website — we handle the craft and the growth.</p>
           </div>
         </Reveal>
@@ -313,7 +313,7 @@ function About() {
         <div>
           <Reveal>
             <p className="section-label mb-3">About</p>
-            <h2 className="section-title">Small team.<br />Clean work. Real impact.</h2>
+            <h2 className="section-title">A small team,<br />serious about the work.</h2>
           </Reveal>
           <Reveal delay={1}>
             <p className="mt-6 text-ink/65 text-base sm:text-lg leading-relaxed max-w-xl">
@@ -323,7 +323,7 @@ function About() {
           </Reveal>
           <Reveal delay={2}>
             <p className="mt-4 text-ink/65 text-base sm:text-lg leading-relaxed max-w-xl">
-              From a reel to a full website, we keep it thoughtful, fast, and made to get noticed.
+              From a reel to a full website, we keep the work clear, considered, and useful.
             </p>
           </Reveal>
           <Reveal delay={3}>
@@ -355,7 +355,7 @@ function About() {
           <Reveal delay={3}>
             <div className="mt-5 glass rounded-2xl p-5 flex items-start gap-4">
               <div className="h-10 w-10 rounded-xl bg-mist/60 text-sea flex items-center justify-center shrink-0"><Globe size={18} /></div>
-              <p className="text-sm text-ink/60 leading-relaxed"><span className="font-semibold text-ink/80">A focused creative crew.</span> We collaborate with trusted specialists for shoots, builds and campaigns — so you get the right skill for every job.</p>
+              <p className="text-sm text-ink/60 leading-relaxed"><span className="font-semibold text-ink/80">A small, hands-on crew.</span> We collaborate with trusted specialists for shoots, builds and campaigns — so you get the right skill for every job.</p>
             </div>
           </Reveal>
         </div>
@@ -371,8 +371,8 @@ function Testimonials() {
         <Reveal>
           <div className="max-w-2xl mb-12">
             <p className="section-label mb-3">Client love</p>
-            <h2 className="section-title">Trusted by brands that care about quality.</h2>
-            <p className="mt-4 text-ink/60 text-base sm:text-lg">Real feedback from people we&apos;ve built and created for.</p>
+            <h2 className="section-title">Good words from good people.</h2>
+            <p className="mt-4 text-ink/60 text-base sm:text-lg">A few notes from people we've worked with.</p>
           </div>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
@@ -408,12 +408,12 @@ function Contact() {
             <div className="relative grid lg:grid-cols-2 gap-10 items-start">
               <div>
                 <p className="section-label mb-3">Contact</p>
-                <h2 className="section-title">Let&apos;s build something worth noticing.</h2>
+                <h2 className="section-title">Have a project in mind?</h2>
                 <p className="mt-5 text-ink/60 text-base sm:text-lg leading-relaxed max-w-lg">
                   Got a brand to grow, a story to film, or a product to build? Tell us what you need — we&apos;ll take it from there.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <a href={BRAND.whatsapp} target="_blank" rel="noreferrer" className="btn-primary">Chat on WhatsApp <ArrowUpRight size={18} /></a>
+                  <a href={BRAND.whatsapp} target="_blank" rel="noreferrer" className="btn-primary">Message on WhatsApp <ArrowUpRight size={18} /></a>
                   <a href={BRAND.emailHref} className="btn-secondary">Email us <Mail size={18} /></a>
                 </div>
               </div>
@@ -486,5 +486,7 @@ export default function App() {
     </div>
   );
 }
+
+
 
 
