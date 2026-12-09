@@ -68,7 +68,6 @@ export default function TeamLanyard() {
         </div>
       </div>`;
 
-      // Fall back to initials if the photo can't load
       const photo = el.querySelector(".idc-photo");
       const probe = new Image();
       probe.onerror = () => {
@@ -101,7 +100,7 @@ export default function TeamLanyard() {
       return el;
     });
 
-    let active = Math.floor(cards.length / 2); // start with the middle card forward
+    let active = Math.floor(cards.length / 2);
     let spread = 150;
 
     function layout() {
@@ -110,17 +109,16 @@ export default function TeamLanyard() {
       cards.forEach((el, i) => {
         const off = i - mid;
         let x = off * spread;
-        let rot = off * 7; // swing from the lanyard
-        let y = Math.abs(off) * 8; // outer cards hang slightly lower
+        let rot = off * 7;
+        let y = Math.abs(off) * 8;
         let z = -Math.abs(off) * 20;
         let scale = 1;
-        let ry = -off * 6; // slight 3D turn toward the centre
+        let ry = -off * 6;
         let zIndex = 10 - Math.abs(i - active);
 
         if (active !== null) {
           const d = i - active;
           if (d !== 0) {
-            // push neighbours away from the active card so it shows in full
             x += (Math.sign(d) * (spread * 0.55)) / Math.max(1, Math.abs(d) * 0.6);
             rot = rot * 0.8 + Math.sign(d) * 3;
             ry = -Math.sign(d) * 18;
@@ -151,9 +149,7 @@ export default function TeamLanyard() {
     function fit() {
       const w = stage.clientWidth;
       const n = cards.length;
-      const cardW = parseFloat(getComputedStyle(root).getPropertyValue("--card-w"));
-      // keep the whole fan inside the container, and shrink cards on small screens
-      const scaleDown = w < 640 ? 0.78 : 1;
+      const scaleDown = w < 520 ? 0.72 : w < 900 ? 0.82 : 1;
       root.style.setProperty("--card-w", 250 * scaleDown + "px");
       root.style.setProperty("--card-h", 340 * scaleDown + "px");
       spread = Math.min(150 * scaleDown, (w - 250 * scaleDown - 40) / Math.max(1, n - 1));
@@ -162,7 +158,6 @@ export default function TeamLanyard() {
     window.addEventListener("resize", fit);
     fit();
 
-    // Leaving the stage settles the fan back to a neutral state with the middle card forward
     const onLeave = () => {
       active = Math.floor(cards.length / 2);
       layout();
@@ -178,7 +173,26 @@ export default function TeamLanyard() {
 
   return (
     <div className="team-idcards" ref={rootRef}>
-      <div className="idc-stage" id="stage" ref={stageRef}></div>
+      <div className="idc-layout">
+        <div className="idc-left">
+          <div className="idc-stage" id="stage" ref={stageRef}></div>
+        </div>
+        <div className="idc-right">
+          <p className="idc-eyebrow">The team</p>
+          <h2 className="idc-heading">
+            The people
+            <br />
+            behind Visuark.
+          </h2>
+          <p className="idc-desc">
+            Neeraj &amp; Sunil.
+            <br />
+            Building brands with design,
+            <br />
+            story, and craft.
+          </p>
+        </div>
+      </div>
 
       <style>{`
   .team-idcards {
@@ -197,6 +211,49 @@ export default function TeamLanyard() {
     overflow: hidden;
     position: relative;
   }
+  .idc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    min-height: calc(var(--card-h) + 220px);
+    width: 100%;
+  }
+  .idc-left {
+    min-width: 0;
+  }
+  .idc-right {
+    padding: 48px 7vw 48px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .idc-eyebrow {
+    margin: 0 0 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(244,244,246,0.45);
+  }
+  .idc-heading {
+    margin: 0;
+    font-size: clamp(2.6rem, 5.2vw, 5rem);
+    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: #f4f4f6;
+    max-width: 700px;
+  }
+  .idc-desc {
+    margin: 28px 0 0;
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    line-height: 1.55;
+    color: rgba(244,244,246,0.58);
+    font-weight: 400;
+    max-width: 420px;
+  }
 
   /* ---------- Stage ---------- */
   .idc-stage {
@@ -204,7 +261,7 @@ export default function TeamLanyard() {
     height: calc(var(--card-h) + 220px);
     perspective: 1400px;
     perspective-origin: 50% 30%;
-    margin: 0 auto;
+    margin: 0;
     width: 100%;
     max-width: none;
   }
@@ -298,7 +355,6 @@ export default function TeamLanyard() {
     transition: box-shadow .4s;
   }
 
-  /* Rainbow edge that shows on the active card */
   .idc-face.idc-front::before {
     content: "";
     position: absolute; inset: 0;
@@ -316,7 +372,6 @@ export default function TeamLanyard() {
   .idc-card.active .idc-face.idc-front::before { opacity: 1; }
   .idc-card.active .idc-face { box-shadow: 0 40px 60px -20px rgba(0,0,0,.95), 0 0 40px -8px rgba(140,160,255,.35); }
 
-  /* Photo */
   .idc-photo {
     position: absolute; inset: 0;
     background-size: cover;
@@ -332,7 +387,6 @@ export default function TeamLanyard() {
     font-size: 4rem; font-weight: 700; color: rgba(255,255,255,.35);
   }
 
-  /* Dim overlay for non-active cards */
   .idc-shade {
     position: absolute; inset: 0;
     background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,0) 70%);
@@ -364,7 +418,6 @@ export default function TeamLanyard() {
   }
   .idc-card.active .idc-tag, .idc-card.edge .idc-tag { opacity: 1; }
 
-  /* Name + designation */
   .idc-info {
     position: absolute;
     left: 20px; right: 64px; bottom: 22px;
@@ -393,7 +446,6 @@ export default function TeamLanyard() {
   }
   .idc-card.active .idc-info { transform: translateY(-4px); }
 
-  /* Flip button */
   .idc-flip-btn {
     position: absolute;
     right: 14px; bottom: 16px;
@@ -416,7 +468,6 @@ export default function TeamLanyard() {
   .idc-flip-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .idc-flip-btn svg { width: 17px; height: 17px; }
 
-  /* Back face */
   .idc-face.idc-back {
     transform: rotateY(180deg);
     background: linear-gradient(165deg, #1d1d24, #0e0e11);
@@ -437,7 +488,6 @@ export default function TeamLanyard() {
   .idc-back .idc-links a:hover { background: rgba(255,255,255,.16); }
   .idc-back .idc-flip-btn { opacity: 1; transform: none; }
 
-  /* Ground shadow under the fan */
   .idc-stage::after {
     content: "";
     position: absolute;
@@ -446,6 +496,23 @@ export default function TeamLanyard() {
     transform: translateX(-50%);
     background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent);
     pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
+    .idc-layout {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .idc-right {
+      padding: 10px 28px 56px;
+      order: 2;
+    }
+    .idc-left {
+      order: 1;
+    }
+    .idc-stage {
+      height: calc(var(--card-h) + 180px);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
