@@ -211,16 +211,8 @@ function CaseCard({ item }) {
           ))}
         </div>
       </div>
-      <div className="pt-5 px-1 pb-1 flex flex-col gap-3 flex-1">
-        <div>
-          <h3 className="font-display font-bold text-xl text-ink tracking-tight">{item.brand}</h3>
-          <p className="text-sm text-ink/55 mt-1 leading-relaxed">{item.summary}</p>
-        </div>
-        <div className="flex flex-wrap gap-2 mt-auto pt-1">
-          {item.workDone.map((t) => (
-            <span key={t} className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand/10 text-sea">{t}</span>
-          ))}
-        </div>
+      <div className="pt-4 px-1 pb-1">
+        <p className="text-sm font-medium text-ink/70">{slide.label}</p>
       </div>
     </div>
   );
@@ -486,6 +478,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
