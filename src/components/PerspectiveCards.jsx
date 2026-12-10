@@ -285,7 +285,7 @@ export default function PerspectiveCards() {
     position: relative;
     width: 100%;
     height: 100vh;
-    height: 100svh;
+    height: 100dvh;
     min-height: 700px;
     perspective: 1200px;
     perspective-origin: 50% 50%;
@@ -433,11 +433,11 @@ export default function PerspectiveCards() {
   .pc-lb-next { right: 20px; top: 50%; margin-top: -19px; }
 
   @media (max-width: 900px) {
-    .pc-stage { height: 100vh; height: 100svh; min-height: 620px; }
+    .pc-stage { height: 100vh; height: 100dvh; min-height: 620px; }
     .pc-card { left: calc(var(--tx) * 1%); top: calc(var(--ty) * 1%); width: calc(var(--w) * 1.35vw); }
   }
   @media (max-width: 640px) {
-    .pc-stage { height: 100vh; height: 100svh; min-height: 540px; }
+    .pc-stage { height: 100vh; height: 100dvh; min-height: 540px; }
     .pc-card { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--w) * 1.65vw); }
     .pc-hero { padding: 16px 20px; }
     .pc-hero h1 { font-size: clamp(1.55rem, 6.2vw, 1.95rem); }

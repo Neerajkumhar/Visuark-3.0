@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import LiquidColorsBackground from "./LiquidColorsBackground";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const DEF = [
   [["we"], ["are"], ["a"], ["design", "sel"], ["studio", "pill"]],
@@ -518,7 +519,14 @@ export default function DesignStudioScroll() {
     };
 
     let rt = 0;
+    let lastW = window.innerWidth;
+    let lastStageH = stage.offsetHeight;
     const onResize = () => {
+      const w = window.innerWidth;
+      const h = stage.offsetHeight;
+      if (w === lastW && Math.abs(h - lastStageH) < 120) return;
+      lastW = w;
+      lastStageH = h;
       clearTimeout(rt);
       rt = setTimeout(() => {
         measure();
@@ -692,7 +700,7 @@ export default function DesignStudioScroll() {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   overflow: hidden;
   background: #000;
 }
