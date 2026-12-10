@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import FlagsBackground3D from "./FlagsBackground3D";
+import LiquidColorsBackground from "./LiquidColorsBackground";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,7 +61,7 @@ export default function DesignStudioScroll() {
   const chromeStageRef = useRef(null);
   const chromeLightRef = useRef(null);
   const heroExitRef = useRef(0);
-  const flagsDrawRef = useRef(null);
+  const liquidDrawRef = useRef(null);
   const dotRef = useRef(null);
 
   useEffect(() => {
@@ -380,7 +380,7 @@ export default function DesignStudioScroll() {
 
       const heroExit = clamp(p / 0.16, 0, 1);
       heroExitRef.current = heroExit;
-      if (reduce && flagsDrawRef.current) flagsDrawRef.current();
+      if (reduce && liquidDrawRef.current) liquidDrawRef.current();
       const heroEase = heroExit * heroExit * (3 - 2 * heroExit);
       const floatY = heroEase * (reduce ? 18 : 38);
       const depthZ = reduce ? 0 : heroEase * 150;
@@ -568,7 +568,7 @@ export default function DesignStudioScroll() {
       aria-label="We are a design studio creating websites with that cool effect"
     >
       <div className="dsh-stage" ref={stageRef}>
-        <FlagsBackground3D exitRef={heroExitRef} drawRef={flagsDrawRef} />
+        <LiquidColorsBackground exitRef={heroExitRef} drawRef={liquidDrawRef} />
         <div className="dsh-chrome-hero" ref={chromeHeroRef} aria-label="VISUARK">
           <div className="dsh-chrome-stage" ref={chromeStageRef}>
             <svg viewBox="0 0 1000 350" xmlns="http://www.w3.org/2000/svg">
@@ -722,7 +722,7 @@ export default function DesignStudioScroll() {
 .dsh-chrome-stage svg {
   width: 100%;
   overflow: visible;
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.92)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.82)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.72));
 }
 .dsh-chrome-stage .chrome-text {
   font-family: 'Titan One', sans-serif;
