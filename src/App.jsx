@@ -15,6 +15,7 @@ import CardScroller3D from "./components/CardScroller3D";
 import ClientSay from "./components/ClientSay";
 import DesignStudioScroll from "./components/DesignStudioScroll";
 import RingsGallery from "./components/RingsGallery";
+import AnchorPreloader from "./components/AnchorPreloader";
 
 gsap.registerPlugin(ScrollTrigger);
 const ICONS = { film: Film, scissors: Scissors, code: Code2, smartphone: Smartphone, palette: Palette, trending: TrendingUp };
@@ -516,6 +517,7 @@ export default function App() {
 
   return (
     <div ref={root} className="min-h-screen bg-white text-ink font-sans">
+      <AnchorPreloader />
       <Navbar />
       <main>
         <div id="home" className="relative grid">

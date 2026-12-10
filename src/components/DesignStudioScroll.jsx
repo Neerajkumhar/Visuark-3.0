@@ -1,4 +1,9 @@
 import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import FlagsBackground3D from "./FlagsBackground3D";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const DEF = [
   [["we"], ["are"], ["a"], ["design", "sel"], ["studio", "pill"]],
@@ -52,7 +57,11 @@ export default function DesignStudioScroll() {
   const txtRef = useRef(null);
   const mosaicRef = useRef(null);
   const solidsRef = useRef(null);
-  const cueRef = useRef(null);
+  const chromeHeroRef = useRef(null);
+  const chromeStageRef = useRef(null);
+  const chromeLightRef = useRef(null);
+  const heroExitRef = useRef(0);
+  const flagsDrawRef = useRef(null);
   const dotRef = useRef(null);
 
   useEffect(() => {
@@ -61,9 +70,22 @@ export default function DesignStudioScroll() {
     const txt = txtRef.current;
     const M = mosaicRef.current;
     const SO = solidsRef.current;
-    const cue = cueRef.current;
+    const chromeHero = chromeHeroRef.current;
+    const chromeStage = chromeStageRef.current;
+    const chromeLight = chromeLightRef.current;
     const dot = dotRef.current;
-    if (!sec || !stage || !txt || !M || !SO || !cue || !dot) return;
+    if (
+      !sec ||
+      !stage ||
+      !txt ||
+      !M ||
+      !SO ||
+      !chromeHero ||
+      !chromeStage ||
+      !chromeLight ||
+      !dot
+    )
+      return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const R = rng(11);
@@ -197,7 +219,6 @@ export default function DesignStudioScroll() {
       solids.push(o);
     }
 
-    addSolid("C", "52vh", "-12%", "-16%", { ghost: 1, ry: -24, rx: 12, rz: 0 });
     addSolid("C", "50vh", "46%", "-2%", { ry: -30, rx: 18, rz: 14, mx: 0.1, my: -0.1, dir: 1 });
     addSolid("O", "40vh", "78%", "46%", { ry: 20, rx: -14, rz: -10, mx: -0.12, my: 0.12, dir: -1 });
     addSolid("C", "34vh", "-3%", "54%", { ry: 40, rx: 16, rz: 10, mx: 0.1, my: 0.1, dir: 1 });
@@ -258,9 +279,10 @@ export default function DesignStudioScroll() {
     let last = -1;
 
     function update(p, now) {
-      const n = clamp((p - 0.025) / 0.435, 0, 1) * total;
+      const n = clamp((p - 0.05) / 0.43, 0, 1) * total;
       const t0 = Math.floor(now / 70);
       const done = p > 0.71;
+      const secNow = reduce ? 0 : now / 1000;
 
       words.forEach((w) => {
         const ty = w.type;
@@ -356,15 +378,71 @@ export default function DesignStudioScroll() {
         }
       });
 
-      txt.style.visibility = done ? "hidden" : "visible";
+      const heroExit = clamp(p / 0.16, 0, 1);
+      heroExitRef.current = heroExit;
+      if (reduce && flagsDrawRef.current) flagsDrawRef.current();
+      const heroEase = heroExit * heroExit * (3 - 2 * heroExit);
+      const floatY = heroEase * (reduce ? 18 : 38);
+      const depthZ = reduce ? 0 : heroEase * 150;
+      const rotX = reduce ? 0 : heroEase * 18;
+      const rotY = reduce ? 0 : Math.sin(heroExit * Math.PI * 0.85) * -9;
+      const heroScale = reduce ? 1 : 1 - heroEase * 0.28;
+      const fadeP = clamp((heroExit - 0.12) / 0.88, 0, 1);
+      const heroOpacity = 1 - Math.pow(fadeP, 1.35);
+      const blurP = clamp((heroExit - 0.14) / 0.86, 0, 1);
+      const heroBlur = reduce ? 0 : Math.pow(blurP, 1.45) * 10;
+
+      chromeStage.style.transform =
+        "translate3d(0," +
+        (-floatY).toFixed(2) +
+        "vh," +
+        (-depthZ).toFixed(1) +
+        "px) rotateX(" +
+        rotX.toFixed(2) +
+        "deg) rotateY(" +
+        rotY.toFixed(2) +
+        "deg) scale(" +
+        heroScale.toFixed(4) +
+        ")";
+      chromeHero.style.opacity = heroOpacity.toFixed(3);
+      chromeHero.style.filter = heroBlur > 0.05 ? "blur(" + heroBlur.toFixed(2) + "px)" : "none";
+      chromeHero.style.visibility = heroExit >= 1 ? "hidden" : "visible";
+
+      if (!reduce && heroExit < 1) {
+        const lx = 500 + Math.sin(secNow * 0.85) * 320 + heroExit * 140;
+        const ly = 45 + Math.cos(secNow * 0.65) * 35 + heroExit * 45;
+        chromeLight.setAttribute("x", lx.toFixed(1));
+        chromeLight.setAttribute("y", ly.toFixed(1));
+      }
+
+      const openP = clamp((p - 0.045) / 0.115, 0, 1);
+      const openEase = ease(openP);
+
+      txt.style.opacity = clamp(openP * 2.5, 0, 1).toFixed(3);
+      txt.style.transform =
+        "translate(-50%, calc(-50% + " +
+        ((1 - openEase) * 36).toFixed(1) +
+        "px)) scale(" +
+        (0.86 + 0.14 * openEase).toFixed(4) +
+        ")";
+      txt.style.clipPath =
+        openP >= 1
+          ? "none"
+          : "inset(" +
+            ((1 - openEase) * 42).toFixed(1) +
+            "% " +
+            ((1 - openEase) * 28).toFixed(1) +
+            "% " +
+            ((1 - openEase) * 42).toFixed(1) +
+            "% " +
+            ((1 - openEase) * 28).toFixed(1) +
+            "% round 24px)";
+
+      txt.style.visibility = done || openP <= 0 ? "hidden" : "visible";
       stage.style.background = done ? "transparent" : "#000";
       stage.style.pointerEvents = p >= 0.92 ? "none" : "auto";
       sec.style.setProperty("--sh", -p * 420 - now * 0.02 + "px");
       txt.style.setProperty("--sh", -p * 420 - now * 0.02 + "px");
-
-      /* intro ghost + cue */
-      const intro = 1 - clamp(p / 0.05, 0, 1);
-      cue.style.opacity = 0.55 * intro;
 
       /* mosaic: inner scale-in (0.54 -> 0.71), hold (0.71 -> 0.76), outer scale-out over next section (0.76 -> 0.94) */
       const mIn = clamp((p - 0.54) / 0.17, 0, 1);
@@ -385,15 +463,8 @@ export default function DesignStudioScroll() {
       const spIn = clamp((p - 0.57) / 0.11, 0, 1);
       const spOut = clamp((p - 0.75) / 0.14, 0, 1);
       const s = ease(spIn) * (1 - ease(spOut));
-      const secNow = reduce ? 0 : now / 1000;
 
       solids.forEach((o) => {
-        if (o.ghost) {
-          o.el.style.opacity = 0.3 * intro;
-          o.el.style.transform =
-            "rotateX(" + o.rx + "deg) rotateY(" + (o.ry + secNow * 6) + "deg)";
-          return;
-        }
         o.el.style.opacity = s;
         o.el.style.transform =
           "translate3d(" +
@@ -412,16 +483,20 @@ export default function DesignStudioScroll() {
       });
     }
 
-    function scrollP() {
-      const r = sec.getBoundingClientRect();
-      const max = sec.offsetHeight - window.innerHeight;
-      target = max > 0 ? clamp(-r.top / max, 0, 1) : 0;
-    }
-
     let mx = -50;
     let my = -50;
     let pointerInside = false;
     let rafId = 0;
+
+    const st = ScrollTrigger.create({
+      trigger: sec,
+      start: "top top",
+      end: "bottom bottom",
+      scrub: true,
+      onUpdate: (self) => {
+        target = self.progress;
+      },
+    });
 
     function loop(now) {
       P += (target - P) * (reduce ? 1 : 0.14);
@@ -448,12 +523,12 @@ export default function DesignStudioScroll() {
       rt = setTimeout(() => {
         measure();
         buildMosaic();
-        scrollP();
+        ScrollTrigger.refresh();
+        target = st.progress;
       }, 150);
     };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
-    window.addEventListener("scroll", scrollP, { passive: true });
     window.addEventListener("resize", onResize);
 
     let cancelled = false;
@@ -461,7 +536,8 @@ export default function DesignStudioScroll() {
       if (cancelled) return;
       measure();
       buildMosaic();
-      scrollP();
+      ScrollTrigger.refresh();
+      target = st.progress;
       P = target;
       rafId = requestAnimationFrame(loop);
     }
@@ -474,10 +550,10 @@ export default function DesignStudioScroll() {
 
     return () => {
       cancelled = true;
+      st.kill();
       cancelAnimationFrame(rafId);
       clearTimeout(rt);
       window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("scroll", scrollP);
       window.removeEventListener("resize", onResize);
       txt.innerHTML = "";
       M.innerHTML = "";
@@ -492,8 +568,107 @@ export default function DesignStudioScroll() {
       aria-label="We are a design studio creating websites with that cool effect"
     >
       <div className="dsh-stage" ref={stageRef}>
-        <div className="dsh-cue" ref={cueRef} aria-hidden="true">
-          C
+        <FlagsBackground3D exitRef={heroExitRef} drawRef={flagsDrawRef} />
+        <div className="dsh-chrome-hero" ref={chromeHeroRef} aria-label="VISUARK">
+          <div className="dsh-chrome-stage" ref={chromeStageRef}>
+            <svg viewBox="0 0 1000 350" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="pat-v" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <rect width="28" height="28" fill="#ff3d8b" />
+                  <rect y="0" width="28" height="10" fill="#ff9a3c" />
+                  <rect y="10" width="28" height="9" fill="#ffd43b" />
+                </pattern>
+                <pattern id="pat-i" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <rect width="26" height="26" fill="#2d5bff" />
+                  <circle cx="13" cy="13" r="7.5" fill="#3cff9a" />
+                  <circle cx="13" cy="13" r="3" fill="#6fd0ff" />
+                  <circle cx="0" cy="0" r="3.5" fill="#ffffff" />
+                  <circle cx="26" cy="0" r="3.5" fill="#ffffff" />
+                  <circle cx="0" cy="26" r="3.5" fill="#ffffff" />
+                  <circle cx="26" cy="26" r="3.5" fill="#ffffff" />
+                </pattern>
+                <pattern id="pat-s" width="40" height="36" patternUnits="userSpaceOnUse">
+                  <rect width="40" height="36" fill="#7a3cff" />
+                  <path d="M0 9 Q10 0 20 9 T40 9 V20 Q30 11 20 20 T0 20 Z" fill="#ff2fa0" />
+                  <path d="M0 24 Q10 15 20 24 T40 24 V36 Q30 27 20 36 T0 36 Z" fill="#379ed2" />
+                </pattern>
+                <pattern id="pat-u" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <rect width="32" height="32" fill="#ffd43b" />
+                  <rect x="0" y="0" width="16" height="16" fill="#ff4d2d" />
+                  <rect x="16" y="16" width="16" height="16" fill="#1d2bff" />
+                  <circle cx="24" cy="8" r="5" fill="#ffffff" />
+                </pattern>
+                <pattern id="pat-a" width="34" height="34" patternUnits="userSpaceOnUse">
+                  <rect width="34" height="34" fill="#0f766e" />
+                  <circle cx="17" cy="17" r="13.5" fill="#3cff9a" />
+                  <circle cx="17" cy="17" r="8.5" fill="#2d5bff" />
+                  <circle cx="17" cy="17" r="4" fill="#ffd43b" />
+                </pattern>
+                <pattern id="pat-r" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="28" height="28" fill="#1e1b4b" />
+                  <rect x="0" y="0" width="14" height="14" fill="#c76bff" />
+                  <rect x="14" y="14" width="14" height="14" fill="#b4ff39" />
+                  <rect x="14" y="0" width="14" height="14" fill="#ff5fa2" />
+                </pattern>
+                <pattern id="pat-k" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <rect width="32" height="32" fill="#ff6a00" />
+                  <path d="M0 15 L16 1 L32 15 L32 23 L16 9 L0 23 Z" fill="#ff3d8b" />
+                  <path d="M0 26 L16 12 L32 26 L32 32 L16 18 L0 32 Z" fill="#5eead4" />
+                </pattern>
+
+                <filter id="liquid" x="-20%" y="-30%" width="140%" height="170%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.014 0.028"
+                    numOctaves="2"
+                    seed="12"
+                    result="noise"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="8"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="melted"
+                  />
+                  <feGaussianBlur in="melted" stdDeviation="0.35" result="smooth" />
+                  <feGaussianBlur in="melted" stdDeviation="2.2" result="dome" />
+                  <feSpecularLighting
+                    in="dome"
+                    surfaceScale="7"
+                    specularConstant="1.9"
+                    specularExponent="40"
+                    lightingColor="#ffffff"
+                    result="shine"
+                  >
+                    <fePointLight ref={chromeLightRef} x="350" y="30" z="190" />
+                  </feSpecularLighting>
+                  <feComposite in="shine" in2="smooth" operator="in" result="shineClipped" />
+                  <feComposite
+                    in="shineClipped"
+                    in2="smooth"
+                    operator="arithmetic"
+                    k1="0"
+                    k2="0.85"
+                    k3="1"
+                    k4="0"
+                    result="metal"
+                  />
+                </filter>
+              </defs>
+
+              <text x="500" y="215" className="chrome-text">
+                <tspan fill="url(#pat-v)">V</tspan>
+                <tspan fill="url(#pat-i)">I</tspan>
+                <tspan fill="url(#pat-s)">S</tspan>
+                <tspan fill="url(#pat-u)">U</tspan>
+                <tspan fill="url(#pat-a)">A</tspan>
+                <tspan fill="url(#pat-r)">R</tspan>
+                <tspan fill="url(#pat-k)">K</tspan>
+              </text>
+            </svg>
+          </div>
         </div>
         <div className="dsh-txt" ref={txtRef} aria-hidden="true" />
         <div className="dsh-mosaic" ref={mosaicRef} aria-hidden="true" />
@@ -522,12 +697,57 @@ export default function DesignStudioScroll() {
   background: #000;
 }
 
+.dsh-chrome-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1100px;
+  pointer-events: none;
+  will-change: opacity, filter;
+}
+.dsh-chrome-stage {
+  width: 100%;
+  max-width: 1100px;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.dsh-chrome-stage svg {
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.92)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+}
+.dsh-chrome-stage .chrome-text {
+  font-family: 'Titan One', sans-serif;
+  font-size: 165px;
+  letter-spacing: -7px;
+  text-anchor: middle;
+  paint-order: stroke fill;
+  stroke: rgba(255, 255, 255, 0.32);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  filter: url(#liquid);
+}
+@media (max-width: 600px) {
+  .dsh-chrome-stage .chrome-text {
+    font-size: 115px;
+    letter-spacing: -5px;
+  }
+}
+
 .dsh-txt {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  z-index: 1;
+  z-index: 2;
   font: 700 min(7.4vw, 6.2rem)/1.06 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: -0.045em;
 }
@@ -627,9 +847,9 @@ export default function DesignStudioScroll() {
 }
 @keyframes dsh-bl { 50% { background: transparent; } }
 
-.dsh-mosaic { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.dsh-mosaic { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .dsh-mosaic div { position: absolute; transform: scale(0); will-change: transform; }
-.dsh-solids { position: absolute; inset: 0; z-index: 3; pointer-events: none; perspective: 1100px; }
+.dsh-solids { position: absolute; inset: 0; z-index: 5; pointer-events: none; perspective: 1100px; }
 .dsh-solid {
   position: absolute;
   transform-style: preserve-3d;
@@ -646,16 +866,6 @@ export default function DesignStudioScroll() {
   color: transparent;
 }
 
-.dsh-cue {
-  position: absolute;
-  left: 14vw;
-  bottom: 22vh;
-  z-index: 1;
-  font: 900 clamp(2rem, 6vw, 4rem)/1 'Inter Tight', Arial, sans-serif;
-  color: #777;
-  filter: blur(7px);
-  opacity: 0.55;
-}
 .dsh-dot {
   position: fixed;
   left: 0;
