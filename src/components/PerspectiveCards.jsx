@@ -1,13 +1,13 @@
 ﻿import { useEffect, useRef } from "react";
 
 const CARDS = [
-  { title: "Studio Kit",    x: 13, y: 16, w: 11.5, ar: "4/5", rx: 10, ry: -20, rz: -5, depth: 1.25, g: ["#e9a36b", "#3b6fa0"], img: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900&q=80&auto=format&fit=crop" },
-  { title: "Tide Maker",    x: 33, y: 9,  w: 9,    ar: "4/5", rx: -4, ry: -8,  rz: 3,  depth: 0.85, g: ["#2547d0", "#8e5bd8"], img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80&auto=format&fit=crop" },
-  { title: "Sequence Lab",  x: 56, y: 9,  w: 9,    ar: "4/5", rx: 4,  ry: 8,   rz: -3, depth: 0.85, g: ["#f3f3f3", "#cfd2d8"], img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80&auto=format&fit=crop" },
-  { title: "Live Insights", x: 74, y: 16, w: 11.5, ar: "4/5", rx: 10, ry: 20,  rz: 5,  depth: 1.25, g: ["#a9aeb4", "#6d7279"], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80&auto=format&fit=crop" },
-  { title: "Texture Star",  x: 16, y: 62, w: 11.5, ar: "4/5", rx: -10,ry: -18, rz: -5, depth: 1.25, g: ["#2a4b7c", "#d8a48b"], img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop" },
-  { title: "Essentials",    x: 44.5, y: 67, w: 9,  ar: "4/5", rx: -3, ry: 0,   rz: 2,  depth: 0.9,  g: ["#f4f1ee", "#c9c3bd"], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80&auto=format&fit=crop" },
-  { title: "Iconic Study",  x: 71, y: 62, w: 11.5, ar: "4/5", rx: -10,ry: 18,  rz: 5,  depth: 1.25, g: ["#8fa39c", "#2b2625"], img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80&auto=format&fit=crop" }
+  { title: "Studio Kit",    x: 13,   y: 16, tx: 9,     ty: 17, mx: 6,     my: 15, w: 11.5, ar: "4/5", rx: 10, ry: -20, rz: -5, depth: 1.25, g: ["#e9a36b", "#3b6fa0"], img: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900&q=80&auto=format&fit=crop" },
+  { title: "Tide Maker",    x: 33,   y: 9,  tx: 31,    ty: 11, mx: 29,    my: 11, w: 9,    ar: "4/5", rx: -4, ry: -8,  rz: 3,  depth: 0.85, g: ["#2547d0", "#8e5bd8"], img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80&auto=format&fit=crop" },
+  { title: "Sequence Lab",  x: 56,   y: 9,  tx: 56.85, ty: 11, mx: 56.15, my: 11, w: 9,    ar: "4/5", rx: 4,  ry: 8,   rz: -3, depth: 0.85, g: ["#f3f3f3", "#cfd2d8"], img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=80&auto=format&fit=crop" },
+  { title: "Live Insights", x: 74,   y: 16, tx: 75.5,  ty: 17, mx: 75,    my: 15, w: 11.5, ar: "4/5", rx: 10, ry: 20,  rz: 5,  depth: 1.25, g: ["#a9aeb4", "#6d7279"], img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80&auto=format&fit=crop" },
+  { title: "Texture Star",  x: 16,   y: 62, tx: 13,    ty: 66, mx: 11,    my: 69, w: 11.5, ar: "4/5", rx: -10,ry: -18, rz: -5, depth: 1.25, g: ["#2a4b7c", "#d8a48b"], img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop" },
+  { title: "Essentials",    x: 45.5, y: 67, tx: 43.9,  ty: 70, mx: 42.55, my: 72, w: 9,    ar: "4/5", rx: -3, ry: 0,   rz: 2,  depth: 0.9,  g: ["#f4f1ee", "#c9c3bd"], img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80&auto=format&fit=crop" },
+  { title: "Iconic Study",  x: 71,   y: 62, tx: 71.5,  ty: 66, mx: 70,    my: 69, w: 11.5, ar: "4/5", rx: -10,ry: 18,  rz: 5,  depth: 1.25, g: ["#8fa39c", "#2b2625"], img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80&auto=format&fit=crop" }
 ];
 
 export default function PerspectiveCards() {
@@ -35,7 +35,7 @@ export default function PerspectiveCards() {
       el.tabIndex = 0;
       el.setAttribute("role", "button");
       el.setAttribute("aria-label", "Open " + c.title);
-      el.style.cssText = `--x:${c.x};--y:${c.y};--w:${c.w};--ar:${c.ar};--i:${i}`;
+      el.style.cssText = `--x:${c.x};--y:${c.y};--tx:${c.tx};--ty:${c.ty};--mx:${c.mx};--my:${c.my};--w:${c.w};--ar:${c.ar};--i:${i}`;
       const inner = document.createElement("div");
       inner.className = "pc-inner";
       const pic = document.createElement("div");
@@ -82,16 +82,17 @@ export default function PerspectiveCards() {
       mx += (tx - mx) * 0.06;
       my += (ty - my) * 0.06;
       if (!reduce) {
+        const scaleMotion = Math.min(1, stage.clientWidth / 1000);
         els.forEach((el, i) => {
           if (i === pinnedIndex) return; // keep source card fixed during open/close
           const c = CARDS[i];
           const d = c.depth;
-          const bob = Math.sin(t * 0.0009 + i * 1.7) * 6 * d;
+          const bob = Math.sin(t * 0.0009 + i * 1.7) * 6 * d * scaleMotion;
           const rx = c.rx - my * 10 * d;
           const ry = c.ry + mx * 14 * d;
           const rz = c.rz + mx * 1.5;
-          const x = -mx * 26 * d;
-          const y = -my * 18 * d + bob;
+          const x = -mx * 26 * d * scaleMotion;
+          const y = -my * 18 * d * scaleMotion + bob;
           const z = d * 30 - 20;
           el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
         });
@@ -283,8 +284,9 @@ export default function PerspectiveCards() {
   .pc-stage {
     position: relative;
     width: 100%;
-    height: 112vh;
-    min-height: 760px;
+    height: 100vh;
+    height: 100svh;
+    min-height: 700px;
     perspective: 1200px;
     perspective-origin: 50% 50%;
     overflow: hidden;
@@ -293,10 +295,12 @@ export default function PerspectiveCards() {
   .pc-hero {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 0 24px;
+    padding: 24px 20px;
     pointer-events: none;
     z-index: 1;
   }
@@ -429,14 +433,15 @@ export default function PerspectiveCards() {
   .pc-lb-next { right: 20px; top: 50%; margin-top: -19px; }
 
   @media (max-width: 900px) {
-    .pc-stage { height: 100vh; min-height: 700px; }
-    .pc-card { width: calc(var(--w) * 1.45vw); }
+    .pc-stage { height: 100vh; height: 100svh; min-height: 620px; }
+    .pc-card { left: calc(var(--tx) * 1%); top: calc(var(--ty) * 1%); width: calc(var(--w) * 1.35vw); }
   }
   @media (max-width: 640px) {
-    .pc-stage { height: 80svh; min-height: 480px; }
-    .pc-card { width: calc(var(--w) * 1.85vw); }
-    .pc-hero h1 { font-size: 1.7rem; }
-    .pc-hero p { max-width: 26ch; }
+    .pc-stage { height: 100vh; height: 100svh; min-height: 540px; }
+    .pc-card { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--w) * 1.65vw); }
+    .pc-hero { padding: 16px 20px; }
+    .pc-hero h1 { font-size: clamp(1.55rem, 6.2vw, 1.95rem); }
+    .pc-hero p { margin-top: 12px; max-width: 28ch; font-size: 0.82rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .pc-card.in .pc-inner { animation-duration: .01s; animation-delay: 0s; }
